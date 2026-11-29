@@ -5,7 +5,7 @@ import { FeaturedCaseStudies } from "@/components/shared/(CaseStudies)/FeaturedC
 import { HowCanWeHelp } from "@/components/shared/(HowCanWeHelp)/HowCanWeHelp";
 import { siteConfig } from "@/config/siteConfig";
 
-const title = `${siteConfig.companyName} | Web Development & Digital Marketing`;
+const title = `Websites, Ads & SEO That Win Small Businesses Customers | ${siteConfig.companyName}`;
 
 export const metadata: Metadata = {
   title,
