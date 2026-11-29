@@ -31,8 +31,9 @@ type Entry = Pick<SitemapEntry, "changeFrequency" | "priority" | "lastModified" 
  * Left out on purpose:
  *  - /growth-path/<hub>?selection=<mask>: one-off mixes from the visitor's own
  *    selection. They're noindex; the curated bundles are listed instead.
- *  - Old addresses (/AboutUs, /Website, ...): they 301 to the pages below.
- *  - /services: a temporary redirect to /growth-map, not a page.
+ *  - Old addresses (/AboutUs, /Website, /Company, ...): no longer exist (404).
+ *    Every page address is lowercase.
+ *  - /services: no index page (404).
  *  - /api/*: form endpoints, not pages.
  *
  * `lastModified` is only set where we know a real date. A made-up "now" on
