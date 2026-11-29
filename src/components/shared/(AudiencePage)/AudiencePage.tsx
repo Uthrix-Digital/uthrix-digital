@@ -15,8 +15,10 @@ import {
   STAGES,
   STAGE_ORDER,
   audienceHref,
+  getAudience,
   type AudienceId,
 } from "@/config/audiences";
+import type { Market } from "@/config/markets";
 import { siteConfig } from "@/config/siteConfig";
 import { faqSchema } from "@/lib/schema";
 import { StageExplorer, type StageView } from "./StageExplorer";
@@ -28,8 +30,8 @@ import {
   SECTION_TITLE,
 } from "./styles";
 
-function buildStageViews(id: AudienceId): StageView[] {
-  const audience = AUDIENCES[id];
+function buildStageViews(id: AudienceId, market: Market): StageView[] {
+  const audience = getAudience(id, market);
 
   return STAGE_ORDER.map((stageId) => {
     const stage = STAGES[stageId];
@@ -116,12 +118,14 @@ export function AudienceHero({ id }: { id: AudienceId }) {
 export function AudienceStageSection({
   id,
   intro = "The right next step depends on where you are. Choose the one that sounds most like your business today. You can switch any time.",
+  market = "global",
 }: {
   id: AudienceId;
   intro?: string;
+  market?: Market;
 }) {
   const audience = AUDIENCES[id];
-  const stages = buildStageViews(id);
+  const stages = buildStageViews(id, market);
 
   return (
     <section
@@ -158,8 +162,8 @@ export function AudienceStageSection({
 }
 
 /** Sub-group extra (tour operators, showrooms). Renders nothing if unset. */
-export function AudienceExtraSection({ id }: { id: AudienceId }) {
-  const extra = AUDIENCES[id].extra;
+export function AudienceExtraSection({ id, market = "global" }: { id: AudienceId; market?: Market }) {
+  const extra = getAudience(id, market).extra;
   if (!extra) return null;
 
   return (
@@ -234,10 +238,12 @@ export function AudienceProofSection({ id }: { id: AudienceId }) {
   );
 }
 
-export function AudienceFaqSection({ id }: { id: AudienceId }) {
+export function AudienceFaqSection({ id, market = "global" }: { id: AudienceId; market?: Market }) {
+  const { faqs } = getAudience(id, market);
+
   return (
     <section aria-labelledby="audience-faq">
-      <JsonLd data={faqSchema(AUDIENCES[id].faqs)} />
+      <JsonLd data={faqSchema(faqs)} />
       <div
         className={`${SECTION} grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}
       >
@@ -248,14 +254,14 @@ export function AudienceFaqSection({ id }: { id: AudienceId }) {
           </h2>
         </Reveal>
         <Reveal delay={0.08}>
-          <ServiceFaq faqs={AUDIENCES[id].faqs} />
+          <ServiceFaq faqs={faqs} />
         </Reveal>
       </div>
     </section>
   );
 }
 
-export function AudienceEnquireSection({ id }: { id: AudienceId }) {
+export function AudienceEnquireSection({ id, market = "global" }: { id: AudienceId; market?: Market }) {
   const audience = AUDIENCES[id];
   const otherTypes = AUDIENCE_ORDER.filter((type) => type !== id);
 
@@ -284,7 +290,7 @@ export function AudienceEnquireSection({ id }: { id: AudienceId }) {
               <span key={type}>
                 {i > 0 && " or "}
                 <Link
-                  href={audienceHref(type)}
+                  href={audienceHref(type, undefined, market)}
                   className="font-semibold text-foreground underline underline-offset-4 hover:text-brand-text"
                 >
                   {AUDIENCES[type].label}

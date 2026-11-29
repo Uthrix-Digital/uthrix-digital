@@ -11,12 +11,13 @@ import {
 } from "react";
 import { ArrowRight, ArrowUpRight, Check, Quote, Search, X } from "lucide-react";
 import { EYEBROW } from "@/components/shared/(AudiencePage)/styles";
+import { localizeAll, type Market } from "@/config/markets";
 import { siteConfig } from "@/config/siteConfig";
 import {
   CLIENT_MODELS,
   SEARCH_ALIASES,
   SECTORS,
-  SERVICE_TYPES,
+  SERVICE_TYPES as TYPE_DEFS,
   type SectorId,
   type ServiceType,
   typeImage,
@@ -25,13 +26,13 @@ import {
 type Filter = SectorId | "all";
 
 const findType = (id: string | null) =>
-  id ? SERVICE_TYPES.find((t) => t.id === id) : undefined;
+  id ? TYPE_DEFS.find((t) => t.id === id) : undefined;
 const isSector = (value: string | null): value is SectorId =>
   !!value && SECTORS.some((s) => s.id === value);
 
 const MODEL_BY_ID = Object.fromEntries(CLIENT_MODELS.map((m) => [m.id, m]));
 const SECTOR_BY_ID = Object.fromEntries(SECTORS.map((s) => [s.id, s]));
-const COUNT_BY_SECTOR = SERVICE_TYPES.reduce<Record<string, number>>((acc, t) => {
+const COUNT_BY_SECTOR = TYPE_DEFS.reduce<Record<string, number>>((acc, t) => {
   acc[t.sector] = (acc[t.sector] ?? 0) + 1;
   return acc;
 }, {});
@@ -41,7 +42,7 @@ function fromParams(service: string | null, sector: string | null) {
   const type = findType(service);
   if (type) return { filter: type.sector as Filter, activeId: type.id };
   if (isSector(sector)) {
-    const first = SERVICE_TYPES.find((t) => t.sector === sector)!;
+    const first = TYPE_DEFS.find((t) => t.sector === sector)!;
     return { filter: sector as Filter, activeId: first.id };
   }
   return null;
@@ -52,7 +53,8 @@ function fromParams(service: string | null, sector: string | null) {
  * what clients check, what we build and what we measure. Each business has
  * its own link (`?service=dental#types`) so an ad can point straight at it.
  */
-export function ServiceExplorer() {
+export function ServiceExplorer({ market }: { market: Market }) {
+  const SERVICE_TYPES = useMemo(() => localizeAll(TYPE_DEFS, market), [market]);
   const searchParams = useSearchParams();
   const serviceParam = searchParams.get("service");
   const sectorParam = searchParams.get("sector");
@@ -85,12 +87,12 @@ export function ServiceExplorer() {
       );
     }
     return filter === "all" ? SERVICE_TYPES : SERVICE_TYPES.filter((t) => t.sector === filter);
-  }, [filter, query]);
+  }, [SERVICE_TYPES, filter, query]);
 
   // A single sector has few enough types for photo cards; "All" and search stay compact.
   const showCards = !query.trim() && filter !== "all";
 
-  const selected: ServiceType = findType(activeId) ?? SERVICE_TYPES[0];
+  const selected: ServiceType = SERVICE_TYPES.find((t) => t.id === activeId) ?? SERVICE_TYPES[0];
   // While searching, show the best match if the selected one is filtered out.
   const active: ServiceType = visible.some((t) => t.id === selected.id)
     ? selected

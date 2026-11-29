@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { BellRing, Check, MessageCircle, X } from "lucide-react";
+import { localizeAll, type Market } from "@/config/markets";
 import { ENQUIRY_STORY } from "./data";
+import { SERVICES_MARKETS } from "./markets";
 
 type Mode = "without" | "with";
 
@@ -22,7 +24,9 @@ const OUTCOMES = [
  * One real-world enquiry followed through two endings. A two-option toggle
  * swaps every moment of the story.
  */
-export function EnquiryStory() {
+export function EnquiryStory({ market }: { market: Market }) {
+  const { story } = SERVICES_MARKETS[market];
+  const moments = localizeAll(ENQUIRY_STORY, market);
   const [mode, setMode] = useState<Mode>("without");
   const isWith = mode === "with";
 
@@ -33,13 +37,13 @@ export function EnquiryStory() {
         <figure className="rounded-card-lg border border-border bg-background p-5">
           <figcaption className="flex items-center gap-2 text-xs text-muted-foreground">
             <MessageCircle aria-hidden="true" className="size-4 text-[#25d366]" />
-            New WhatsApp message · Monday, 9:47 pm
+            {story.channel} · Monday, 9:47 pm
           </figcaption>
           <blockquote className="mt-3 rounded-2xl rounded-tl-sm bg-surface-raised px-4 py-3 text-base font-semibold leading-snug tracking-[-0.01em]">
             &ldquo;Hi, how much for braces? Do you have any evening slots?&rdquo;
           </blockquote>
           <p className="mt-3 text-xs text-muted-foreground">
-            Nadeesha, 29. Sent the same message to three clinics.
+            {story.who}. Sent the same message to three clinics.
           </p>
         </figure>
 
@@ -114,7 +118,7 @@ export function EnquiryStory() {
             isWith ? "bg-brand-bright" : "bg-border"
           }`}
         />
-        {ENQUIRY_STORY.map((moment, i) => (
+        {moments.map((moment, i) => (
           <li key={moment.time} className="relative grid grid-cols-[5.75rem_minmax(0,1fr)] items-start gap-3">
             <span className="relative z-10 mt-3 flex justify-center">
               <span

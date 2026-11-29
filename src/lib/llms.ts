@@ -10,6 +10,7 @@
  * so publishing a post, case study or service updates both files.
  */
 
+import { SRI_LANKA_PAGES } from "@/app/for/[type]/_components/marketMeta";
 import { NODES } from "@/app/growth-map/(GrowthPathMap)/data/nodes";
 import { CURATED_BUNDLES } from "@/app/growth-map/(GrowthPathMap)/data/resolver";
 import {
@@ -85,6 +86,7 @@ export async function buildLlmsTxt() {
       ...AUDIENCE_ORDER.map((id) =>
         link(AUDIENCES[id].label, audienceHref(id), AUDIENCES[id].summary),
       ),
+      ...SRI_LANKA_PAGES.map((page) => link(page.title, page.path, page.description)),
       ...STAGE_ORDER.map((id) =>
         link(`${STAGES[id].label} (any business type)`, stageHref(id), STAGES[id].summary),
       ),

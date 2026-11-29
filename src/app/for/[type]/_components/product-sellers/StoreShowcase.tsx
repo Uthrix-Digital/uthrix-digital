@@ -17,24 +17,28 @@ import {
   Floating,
   usePointerParallax,
 } from "@/app/for/[type]/_components/hospitality/HeroShowcase";
+import type { Market } from "@/config/markets";
+import { SELLERS_MARKETS, type SellersMarketContent } from "./markets";
 
 /*
- * Hero illustration for /for/product-sellers. A fictional store's website,
+ * Hero illustration for the product sellers pages (per-market copy in ./markets). A fictional store's website,
  * with the page's promises around it as real-looking UI: a "price?" comment
- * answered automatically, a WhatsApp order, a confirmed COD order and a weekly
+ * answered automatically, a chat order, a confirmed order and a weekly
  * orders report. The "site" keeps its own light palette in both themes.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Product photos: Unsplash (Unsplash License), photo IDs dziVRZYOFpI, tcVH_BwHtrc, 12V36G17IbQ. */
-const PRODUCTS: { name: string; price: string; image: string; tag?: string }[] = [
-  { name: "Linen Shift Dress", price: "4,450", image: "/assets/Images/product-sellers/product-dress.jpg", tag: "New" },
-  { name: "Woven Leather Tote", price: "6,200", image: "/assets/Images/product-sellers/product-tote.jpg" },
-  { name: "Classic Watch", price: "18,900", image: "/assets/Images/product-sellers/product-watch.jpg", tag: "-15%" },
+const PRODUCTS: { name: string; image: string; tag?: string }[] = [
+  { name: "Linen Shift Dress", image: "/assets/Images/product-sellers/product-dress.jpg", tag: "New" },
+  { name: "Woven Leather Tote", image: "/assets/Images/product-sellers/product-tote.jpg" },
+  { name: "Classic Watch", image: "/assets/Images/product-sellers/product-watch.jpg", tag: "-15%" },
 ];
 
-function StoreSite() {
+type Showcase = SellersMarketContent["showcase"];
+
+function StoreSite({ showcase }: { showcase: Showcase }) {
   return (
     <div className="@container overflow-hidden rounded-[1.1rem] bg-white text-[#16161a] shadow-[0_40px_90px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10">
       {/* Browser chrome */}
@@ -46,7 +50,7 @@ function StoreSite() {
         </span>
         <span className="mx-auto flex w-full max-w-[16rem] items-center justify-center gap-1.5 rounded-md bg-white px-3 py-1 text-[0.62rem] text-[#55555c] ring-1 ring-black/5">
           <Lock className="size-2.5" />
-          yourstore.lk
+          {showcase.domain}
         </span>
         <RotateCw className="size-3 text-[#8a8a90]" />
       </div>
@@ -103,19 +107,19 @@ function StoreSite() {
       {/* Trust strip */}
       <div className="mx-2 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-lg bg-[#f6f6f7] px-3 py-1.5 text-[0.5rem] font-semibold text-[#55555c]">
         <span className="flex items-center gap-1">
-          <Check className="size-2.5 text-[#1f8a4c]" /> Cash on delivery islandwide
+          <Check className="size-2.5 text-[#1f8a4c]" /> {showcase.trust[0]}
         </span>
         <span className="flex items-center gap-1">
-          <Truck className="size-2.5 text-[#1f8a4c]" /> 2–3 day delivery
+          <Truck className="size-2.5 text-[#1f8a4c]" /> {showcase.trust[1]}
         </span>
         <span className="hidden items-center gap-1 @[28rem]:flex">
-          <RotateCw className="size-2.5 text-[#1f8a4c]" /> Easy exchange
+          <RotateCw className="size-2.5 text-[#1f8a4c]" /> {showcase.trust[2]}
         </span>
       </div>
 
       {/* Products */}
       <div className="grid grid-cols-3 gap-2 px-2 pb-3 pt-2.5">
-        {PRODUCTS.map(({ name, price, image, tag }) => (
+        {PRODUCTS.map(({ name, image, tag }, i) => (
           <div key={name} className="overflow-hidden rounded-lg ring-1 ring-black/5">
             <div className="relative h-16 overflow-hidden bg-[#e4e4e9] sm:h-20">
               <Image src={image} alt="" fill sizes="(min-width: 640px) 11rem, 30vw" className="object-cover" />
@@ -128,7 +132,7 @@ function StoreSite() {
             <div className="px-2 py-1.5">
               <p className="truncate text-[0.58rem] font-semibold">{name}</p>
               <div className="flex items-center justify-between gap-1">
-                <p className="text-[0.55rem] font-bold">Rs. {price}</p>
+                <p className="text-[0.55rem] font-bold">{showcase.prices[i]}</p>
                 <span className="flex items-center gap-0.5 text-[0.45rem] text-[#8a8a90]">
                   <Star className="size-2 fill-[#fbbc05] text-[#fbbc05]" />
                   4.9
@@ -144,7 +148,7 @@ function StoreSite() {
 
 /* ── Things around the store ─────────────────────────────────────────── */
 
-function CommentReplyCard() {
+function CommentReplyCard({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[13.5rem] rounded-2xl bg-white p-3 text-[#16161a] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/5 sm:w-[15rem]">
       <div className="flex items-start gap-2">
@@ -154,7 +158,7 @@ function CommentReplyCard() {
           </span>
         </span>
         <p className="text-[0.6rem] leading-snug">
-          <span className="font-semibold">nethmi.s</span> price? 😍
+          <span className="font-semibold">{showcase.commenter}</span> price? 😍
           <span className="block text-[0.48rem] text-[#8a8a90]">2m · Reply</span>
         </p>
       </div>
@@ -174,7 +178,7 @@ function CommentReplyCard() {
   );
 }
 
-function WhatsAppOrderPhone() {
+function WhatsAppOrderPhone({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[8.25rem] rounded-[1.6rem] bg-[#0d0d10] p-[5px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:w-[10.5rem]">
       <div className="relative overflow-hidden rounded-[1.3rem] bg-[#efeae2]">
@@ -194,7 +198,7 @@ function WhatsAppOrderPhone() {
             <span className="mt-0.5 block text-right text-[0.42rem] text-[#667781]">21:14 ✓✓</span>
           </span>
           <span className="max-w-[90%] rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
-            M is in stock 🎉 Rs. 4,450, COD available.
+            {showcase.chatReply}
             <span className="mt-1 block rounded-md bg-[#f0f2f5] px-1.5 py-1 text-center text-[0.5rem] font-semibold text-[#027eb5]">
               Confirm my order
             </span>
@@ -211,16 +215,16 @@ function WhatsAppOrderPhone() {
 
 const STEPS = ["Ordered", "Confirmed", "Shipped"];
 
-function CodConfirmCard() {
+function OrderConfirmCard({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[13.5rem] rounded-2xl bg-white p-3 text-[#16161a] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/5 sm:w-[14.5rem]">
       <div className="flex items-center justify-between">
         <span className="text-[0.62rem] font-semibold">Order #1048</span>
         <span className="rounded-full bg-[#e7f6ec] px-1.5 py-0.5 text-[0.48rem] font-semibold text-[#1f8a4c]">
-          COD confirmed
+          {showcase.orderBadge}
         </span>
       </div>
-      <p className="mt-0.5 text-[0.55rem] text-[#55555c]">2 items · Rs. 8,900 · Kandy</p>
+      <p className="mt-0.5 text-[0.55rem] text-[#55555c]">{showcase.orderLine}</p>
       <div className="mt-2.5 flex items-center">
         {STEPS.map((step, i) => (
           <div key={step} className="flex flex-1 items-center last:flex-none">
@@ -291,7 +295,8 @@ function OrdersCard() {
 }
 
 /** The full composition. Decorative: the page text says the same things. */
-export function StoreShowcase() {
+export function StoreShowcase({ market }: { market: Market }) {
+  const { showcase } = SELLERS_MARKETS[market];
   const pointer = usePointerParallax();
   const rotateY = useTransform(pointer.x, (v) => v * 7);
   const rotateX = useTransform(pointer.y, (v) => v * -5);
@@ -321,7 +326,7 @@ export function StoreShowcase() {
           style={{ rotateX, rotateY, x: siteX, y: siteY, transformPerspective: 1400 }}
           className="will-change-transform"
         >
-          <StoreSite />
+          <StoreSite showcase={showcase} />
         </motion.div>
       </motion.div>
 
@@ -334,7 +339,7 @@ export function StoreShowcase() {
         tilt={-0.6}
         className="absolute left-0 top-0 z-20 sm:-left-2 lg:-left-10"
       >
-        <CommentReplyCard />
+        <CommentReplyCard showcase={showcase} />
       </Floating>
 
       <Floating
@@ -360,7 +365,7 @@ export function StoreShowcase() {
         phase={4.1}
         className="absolute bottom-0 left-0 z-20 hidden sm:block lg:-left-12"
       >
-        <CodConfirmCard />
+        <OrderConfirmCard showcase={showcase} />
       </Floating>
 
       <Floating
@@ -373,7 +378,7 @@ export function StoreShowcase() {
         phase={1.2}
         className="absolute -bottom-2 -right-1 z-30 sm:-right-4 lg:-right-12"
       >
-        <WhatsAppOrderPhone />
+        <WhatsAppOrderPhone showcase={showcase} />
       </Floating>
     </div>
   );

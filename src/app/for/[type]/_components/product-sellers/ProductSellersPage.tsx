@@ -11,8 +11,10 @@ import {
 import { BTN_PRIMARY, EYEBROW, SECTION } from "@/components/shared/(AudiencePage)/styles";
 import { Reveal } from "@/components/shared/(ServicePage)/Reveal";
 import { CategoryExplorer } from "./CategoryExplorer";
-import { COMMENTS, BUYER_JOURNEY, FEATURES, PROCESS, SALES_CHANNELS } from "./data";
+import { localizeAll, type Market } from "@/config/markets";
+import { BUYER_JOURNEY, FEATURES, PROCESS, SALES_CHANNELS } from "./data";
 import { DayInTheLife } from "./DayInTheLife";
+import { SELLERS_MARKETS } from "./markets";
 import { SellersHero } from "./SellersHero";
 
 /* ── The comment wall ─────────────────────────────────────────────────── */
@@ -45,8 +47,9 @@ function CommentRow({ items, reverse = false }: { items: string[]; reverse?: boo
   );
 }
 
-function CommentWallSection() {
-  const half = Math.ceil(COMMENTS.length / 2);
+function CommentWallSection({ market }: { market: Market }) {
+  const { comments } = SELLERS_MARKETS[market];
+  const half = Math.ceil(comments.length / 2);
   return (
     <section aria-labelledby="sellers-comments" className="overflow-hidden bg-foreground text-background">
       <div className="mx-auto grid w-full max-w-[100rem] gap-6 px-[clamp(1.25rem,5vw,5rem)] pb-8 pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.8fr)] lg:items-end lg:gap-16">
@@ -74,8 +77,8 @@ function CommentWallSection() {
         aria-hidden="true"
         className="comment-marquee-wrap grid gap-3 pb-[clamp(3rem,6vw,5rem)] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
       >
-        <CommentRow items={COMMENTS.slice(0, half)} />
-        <CommentRow items={COMMENTS.slice(half)} reverse />
+        <CommentRow items={comments.slice(0, half)} />
+        <CommentRow items={comments.slice(half)} reverse />
       </div>
     </section>
   );
@@ -83,7 +86,7 @@ function CommentWallSection() {
 
 /* ── What you sell ────────────────────────────────────────────────────── */
 
-function CategoriesSection() {
+function CategoriesSection({ market }: { market: Market }) {
   return (
     <section
       id="categories"
@@ -105,7 +108,7 @@ function CategoriesSection() {
             />
           }
         >
-          <CategoryExplorer />
+          <CategoryExplorer market={market} />
         </Suspense>
         <Reveal className="mt-8">
           <p className="text-sm text-muted-foreground">
@@ -127,7 +130,7 @@ function CategoriesSection() {
 
 /* ── How you sell ─────────────────────────────────────────────────────── */
 
-function ChannelsSection() {
+function ChannelsSection({ market }: { market: Market }) {
   return (
     <section id="channels" aria-labelledby="sellers-channels" className="scroll-mt-20 border-t border-border">
       <div className={SECTION}>
@@ -138,7 +141,7 @@ function ChannelsSection() {
           body="Where your orders come from changes what gets stuck. Most sellers use two or three of these. We connect them, so it all ends up in one place."
         />
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {SALES_CHANNELS.map(({ id, label, icon: Icon, who, quote, fix, metric }, i) => (
+          {localizeAll(SALES_CHANNELS, market).map(({ id, label, icon: Icon, who, quote, fix, metric }, i) => (
             <li key={id}>
               <Reveal
                 delay={(i % 3) * 0.06}
@@ -183,7 +186,7 @@ function ChannelsSection() {
 
 /* ── A day in the life ────────────────────────────────────────────────── */
 
-function DaySection() {
+function DaySection({ market }: { market: Market }) {
   return (
     <section aria-labelledby="sellers-day" className="border-t border-border bg-surface-raised">
       <div className={SECTION}>
@@ -193,7 +196,7 @@ function DaySection() {
           title="What changes for you"
           body="You didn't start a business to copy addresses into Excel at midnight. Switch between the two days and see what a proper order system gives back."
         />
-        <DayInTheLife />
+        <DayInTheLife market={market} />
       </div>
     </section>
   );
@@ -201,7 +204,7 @@ function DaySection() {
 
 /* ── Features ─────────────────────────────────────────────────────────── */
 
-function FeaturesSection() {
+function FeaturesSection({ market }: { market: Market }) {
   return (
     <section aria-labelledby="sellers-features" className="bg-foreground text-background">
       <div className={SECTION}>
@@ -213,7 +216,7 @@ function FeaturesSection() {
           body="The store, the content and the systems behind them, built to work together from day one. Pick what you need now, add the rest as you grow."
         />
         <ul className="grid gap-px overflow-hidden rounded-card-lg border border-background/15 bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map(({ icon: Icon, title, body }, i) => (
+          {localizeAll(FEATURES, market).map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="bg-foreground">
               <Reveal delay={(i % 4) * 0.05} className="flex h-full flex-col gap-4 p-6 sm:p-7">
                 <span className="flex size-11 items-center justify-center rounded-full border border-background/20 text-brand-bright">
@@ -285,7 +288,7 @@ function JourneySection() {
 
 /* ── Process ──────────────────────────────────────────────────────────── */
 
-function ProcessSection() {
+function ProcessSection({ market }: { market: Market }) {
   return (
     <section aria-labelledby="sellers-process" className="border-t border-border">
       <div className={SECTION}>
@@ -296,7 +299,7 @@ function ProcessSection() {
           body="Four clear steps. You keep selling the whole time, and you always know what's happening next."
         />
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {PROCESS.map(({ icon: Icon, title, body, youGet }, i) => (
+          {localizeAll(PROCESS, market).map(({ icon: Icon, title, body, youGet }, i) => (
             <li key={title}>
               <Reveal
                 delay={i * 0.06}
@@ -332,25 +335,29 @@ function ProcessSection() {
   );
 }
 
-/** /for/product-sellers: the landing page for every business that sells products. */
-export function ProductSellersPage() {
+/**
+ * The landing page for every business that sells products, in each market:
+ * /for/product-sellers (global) and /for/product-sellers/sri-lanka.
+ */
+export function ProductSellersPage({ market }: { market: Market }) {
   return (
     <div className="bg-background text-foreground">
-      <SellersHero />
-      <CommentWallSection />
-      <CategoriesSection />
-      <ChannelsSection />
-      <DaySection />
-      <FeaturesSection />
+      <SellersHero market={market} />
+      <CommentWallSection market={market} />
+      <CategoriesSection market={market} />
+      <ChannelsSection market={market} />
+      <DaySection market={market} />
+      <FeaturesSection market={market} />
       <JourneySection />
       <AudienceStageSection
         id="product-sellers"
+        market={market}
         intro="Whatever you sell and however you sell it, the right next step depends on where you are today. Pick the stage that sounds most like you."
       />
-      <ProcessSection />
+      <ProcessSection market={market} />
       <AudienceProofSection id="product-sellers" />
-      <AudienceFaqSection id="product-sellers" />
-      <AudienceEnquireSection id="product-sellers" />
+      <AudienceFaqSection id="product-sellers" market={market} />
+      <AudienceEnquireSection id="product-sellers" market={market} />
     </div>
   );
 }

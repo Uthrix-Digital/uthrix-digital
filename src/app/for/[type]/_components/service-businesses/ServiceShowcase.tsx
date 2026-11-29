@@ -19,9 +19,11 @@ import {
   Floating,
   usePointerParallax,
 } from "@/app/for/[type]/_components/hospitality/HeroShowcase";
+import type { Market } from "@/config/markets";
+import { SERVICES_MARKETS, type ServicesMarketContent } from "./markets";
 
 /*
- * Hero illustration for /for/service-businesses. A fictional clinic's website,
+ * Hero illustration for the service businesses pages (per-market copy in ./markets). A fictional clinic's website,
  * with the page's promises around it as real-looking UI: a Google Maps result,
  * an online booking, a WhatsApp reminder and a weekly enquiries report.
  * The "site" keeps its own light palette in both themes.
@@ -38,14 +40,16 @@ const IMG = "/assets/Images/service-businesses";
  * patient ODoUefKfJHE.
  */
 const SERVICES = [
-  { name: "Check-up & clean", price: "3,500", time: "30 min", image: `${IMG}/service-checkup.jpg` },
-  { name: "Teeth whitening", price: "18,000", time: "60 min", image: `${IMG}/service-whitening.jpg` },
-  { name: "Braces consult", price: "2,500", time: "20 min", image: `${IMG}/service-braces.jpg` },
+  { name: "Check-up & clean", time: "30 min", image: `${IMG}/service-checkup.jpg` },
+  { name: "Teeth whitening", time: "60 min", image: `${IMG}/service-whitening.jpg` },
+  { name: "Braces consult", time: "20 min", image: `${IMG}/service-braces.jpg` },
 ];
 
 const TEAM = [`${IMG}/team-1.jpg`, `${IMG}/team-2.jpg`];
 
-function ClinicSite() {
+type Showcase = ServicesMarketContent["showcase"];
+
+function ClinicSite({ showcase }: { showcase: Showcase }) {
   return (
     <div className="@container overflow-hidden rounded-[1.1rem] bg-white text-[#16161a] shadow-[0_40px_90px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10">
       {/* Browser chrome */}
@@ -57,7 +61,7 @@ function ClinicSite() {
         </span>
         <span className="mx-auto flex w-full max-w-[16rem] items-center justify-center gap-1.5 rounded-md bg-white px-3 py-1 text-[0.62rem] text-[#55555c] ring-1 ring-black/5">
           <Lock className="size-2.5" />
-          yourclinic.lk
+          {showcase.domain}
         </span>
         <RotateCw className="size-3 text-[#8a8a90]" />
       </div>
@@ -91,7 +95,7 @@ function ClinicSite() {
         {/* Clinic-teal wash on the left so the headline reads on the photo */}
         <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(8,74,76,0.95)_0%,rgba(10,96,98,0.82)_45%,rgba(15,139,141,0.15)_72%,transparent_90%)]" />
         <p className="relative text-[0.52rem] font-semibold uppercase tracking-[0.2em] text-white/80">
-          Family dental care · Nugegoda
+          Family dental care · {showcase.area}
         </p>
         <p className="relative mt-1.5 max-w-[13rem] text-[1.3rem] font-black leading-[1] tracking-[-0.04em] sm:text-[1.6rem]">
           Gentle dentists. Evening &amp; weekend slots.
@@ -111,7 +115,7 @@ function ClinicSite() {
       {/* Trust strip */}
       <div className="mx-2 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-lg bg-[#f6f6f7] px-3 py-1.5 text-[0.5rem] font-semibold text-[#55555c]">
         <span className="flex items-center gap-1">
-          <ShieldCheck className="size-2.5 text-[#1f8a4c]" /> SLMC-registered dentists
+          <ShieldCheck className="size-2.5 text-[#1f8a4c]" /> {showcase.registered}
         </span>
         <span className="flex items-center gap-1">
           <Check className="size-2.5 text-[#1f8a4c]" /> Prices shown up front
@@ -124,7 +128,7 @@ function ClinicSite() {
       {/* Services + team */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 px-2 pb-3 pt-2.5">
         <ul className="grid gap-1.5">
-          {SERVICES.map(({ name, price, time, image }) => (
+          {SERVICES.map(({ name, time, image }, i) => (
             <li
               key={name}
               className="flex items-center gap-2 rounded-lg py-1.5 pl-1.5 pr-2.5 ring-1 ring-black/5"
@@ -140,7 +144,7 @@ function ClinicSite() {
               </span>
               <span className="text-right">
                 <span className="block text-[0.45rem] text-[#8a8a90]">from</span>
-                <span className="block text-[0.56rem] font-bold">Rs. {price}</span>
+                <span className="block text-[0.56rem] font-bold">{showcase.prices[i]}</span>
               </span>
             </li>
           ))}
@@ -162,7 +166,7 @@ function ClinicSite() {
               +1
             </span>
           </span>
-          <span className="text-[0.48rem] leading-snug text-[#55555c]">3 dentists, 12 years in Nugegoda</span>
+          <span className="text-[0.48rem] leading-snug text-[#55555c]">3 dentists, 12 years in {showcase.area}</span>
         </div>
       </div>
     </div>
@@ -217,7 +221,7 @@ function MapsCard() {
   );
 }
 
-function ReminderPhone() {
+function ReminderPhone({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[8.5rem] rounded-[1.6rem] bg-[#0d0d10] p-[5px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:w-[10.5rem]">
       <div className="relative overflow-hidden rounded-[1.3rem] bg-[#efeae2]">
@@ -233,7 +237,7 @@ function ReminderPhone() {
         </div>
         <div className="flex flex-col gap-1.5 px-2 py-2.5 text-[0.55rem] leading-snug text-[#111b21] sm:text-[0.6rem]">
           <span className="max-w-[92%] rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
-            Hi Nadeesha 👋 Reminder: your appointment is tomorrow at 6:00 pm.
+            Hi {showcase.patient.split(" ")[0]} 👋 Reminder: your appointment is tomorrow at 6:00 pm.
             <span className="mt-1 grid grid-cols-2 gap-1">
               <span className="rounded-md bg-[#f0f2f5] px-1 py-1 text-center text-[0.48rem] font-semibold text-[#027eb5]">
                 Confirm
@@ -258,7 +262,7 @@ function ReminderPhone() {
 
 const SLOTS = ["4:30", "5:15", "6:00", "6:45"];
 
-function BookingCard() {
+function BookingCard({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[13.5rem] rounded-2xl bg-white p-3 text-[#16161a] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/5 sm:w-[14.5rem]">
       <div className="flex items-center justify-between">
@@ -272,8 +276,8 @@ function BookingCard() {
           <Image src={`${IMG}/patient.jpg`} alt="" fill sizes="1.75rem" className="object-cover" />
         </span>
         <span className="min-w-0 leading-tight">
-          <span className="block text-[0.58rem] font-semibold">Nadeesha F.</span>
-          <span className="block truncate text-[0.5rem] text-[#55555c]">Braces consult · Dr. Perera</span>
+          <span className="block text-[0.58rem] font-semibold">{showcase.patient}</span>
+          <span className="block truncate text-[0.5rem] text-[#55555c]">Braces consult · {showcase.dentist}</span>
         </span>
         <span className="relative ml-auto size-6 shrink-0 overflow-hidden rounded-full bg-[#e4e4e9] ring-2 ring-white">
           <Image src={`${IMG}/team-1.jpg`} alt="" fill sizes="1.5rem" className="object-cover" />
@@ -351,7 +355,8 @@ function EnquiriesCard() {
 }
 
 /** The full composition. Decorative: the page text says the same things. */
-export function ServiceShowcase() {
+export function ServiceShowcase({ market }: { market: Market }) {
+  const { showcase } = SERVICES_MARKETS[market];
   const pointer = usePointerParallax();
   const rotateY = useTransform(pointer.x, (v) => v * 7);
   const rotateX = useTransform(pointer.y, (v) => v * -5);
@@ -381,7 +386,7 @@ export function ServiceShowcase() {
           style={{ rotateX, rotateY, x: siteX, y: siteY, transformPerspective: 1400 }}
           className="will-change-transform"
         >
-          <ClinicSite />
+          <ClinicSite showcase={showcase} />
         </motion.div>
       </motion.div>
 
@@ -420,7 +425,7 @@ export function ServiceShowcase() {
         phase={4.1}
         className="absolute bottom-0 left-0 z-20 hidden sm:block lg:-left-12"
       >
-        <BookingCard />
+        <BookingCard showcase={showcase} />
       </Floating>
 
       <Floating
@@ -433,7 +438,7 @@ export function ServiceShowcase() {
         phase={1.2}
         className="absolute -bottom-2 -right-1 z-30 sm:-right-4 lg:-right-12"
       >
-        <ReminderPhone />
+        <ReminderPhone showcase={showcase} />
       </Floating>
     </div>
   );

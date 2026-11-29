@@ -1,9 +1,12 @@
 /**
- * Content for the service businesses landing page (/for/service-businesses).
+ * Content for the service businesses pages (/for/service-businesses and
+ * /for/service-businesses/sri-lanka).
  *
  * Two ways in: what service you offer (the type explorer, grouped by sector)
- * and how clients come to you (the client model). The shared parts of the
- * page (stages, proof, FAQ) still come from `@/config/audiences`.
+ * and how clients come to you (the client model). Copy is written globally;
+ * `lk` holds the Sri Lanka wording where it differs (see `@/config/markets`).
+ * Page-level copy per market is in `./markets`. Stages, proof and FAQ come
+ * from `@/config/audiences`.
  */
 import {
   Award,
@@ -66,24 +69,9 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
+import type { Localized } from "@/config/markets";
 
 /* ── Hero ─────────────────────────────────────────────────────────────── */
-
-/** Words cycled in the hero's "Built for …" line. */
-export const HERO_TICKER: string[] = [
-  "clinics",
-  "salons",
-  "tuition classes",
-  "lawyers",
-  "real estate agents",
-  "photographers",
-  "plumbers & electricians",
-  "consultants",
-  "gyms",
-  "visa agents",
-  "dental surgeries",
-  "wedding planners",
-];
 
 export const HERO_HIGHLIGHTS: { icon: LucideIcon; label: string; note: string }[] = [
   { icon: Search, label: "Found on Google", note: "First for \"near me\"" },
@@ -91,26 +79,6 @@ export const HERO_HIGHLIGHTS: { icon: LucideIcon; label: string; note: string }[
   { icon: CalendarCheck, label: "Online booking", note: "Slots, deposits, calendar" },
   { icon: BellRing, label: "Reminders", note: "Far fewer no-shows" },
   { icon: Star, label: "Reviews on autopilot", note: "Happy clients, asked to share" },
-];
-
-/** What service owners hear every day. Shown as a moving wall under the hero. */
-export const QUESTIONS: string[] = [
-  "How much?",
-  "Are you open today?",
-  "Any slots after 5?",
-  "Is the doctor in?",
-  "Can you send your rates?",
-  "Do you come home?",
-  "Sorry, can't make it 😅",
-  "What's the fee for a consultation?",
-  "Can I see your past work?",
-  "Do you do weekends?",
-  "How long does it take?",
-  "Is there parking?",
-  "Do you have an English medium class?",
-  "Can you give a quote?",
-  "Still free on the 14th?",
-  "Who will actually do the job?",
 ];
 
 /* ── The three silent questions ───────────────────────────────────────── */
@@ -177,7 +145,7 @@ export interface ClientModel {
   metric: string;
 }
 
-export const CLIENT_MODELS: ClientModel[] = [
+export const CLIENT_MODELS: Localized<ClientModel>[] = [
   {
     id: "appointments",
     label: "Appointments",
@@ -186,10 +154,17 @@ export const CLIENT_MODELS: ClientModel[] = [
     quote: "\"An empty slot is money I never get back.\"",
     fix: [
       "Online booking with real-time slots and staff calendars",
-      "WhatsApp and SMS reminders with one-tap confirm or reschedule",
+      "Text, email and WhatsApp reminders with one-tap confirm or reschedule",
       "Deposits for long or high-value appointments",
     ],
     metric: "No-show rate",
+    lk: {
+      fix: [
+        "Online booking with real-time slots and staff calendars",
+        "WhatsApp and SMS reminders with one-tap confirm or reschedule",
+        "Deposits for long or high-value appointments",
+      ],
+    },
   },
   {
     id: "quotes",
@@ -208,20 +183,28 @@ export const CLIENT_MODELS: ClientModel[] = [
     id: "enrolments",
     label: "Enrolments & intakes",
     icon: GraduationCap,
-    who: "Tuition classes, schools, institutes, course creators. You fill seats by a deadline.",
+    who: "Tutors, schools, training providers, course creators. You fill seats by a deadline.",
     quote: "\"Every intake, it's a last-minute scramble to fill the batch.\"",
     fix: [
       "Course pages with outcomes, schedules, fees and teacher profiles",
       "Seminar and free-class sign-ups that build a waiting list",
-      "Parent and student follow-ups on WhatsApp until they register",
+      "Parent and student follow-ups by email and text until they register",
     ],
     metric: "Enrolments per intake",
+    lk: {
+      who: "Tuition classes, schools, institutes, course creators. You fill seats by a deadline.",
+      fix: [
+        "Course pages with outcomes, schedules, fees and teacher profiles",
+        "Seminar and free-class sign-ups that build a waiting list",
+        "Parent and student follow-ups on WhatsApp until they register",
+      ],
+    },
   },
   {
     id: "consultations",
     label: "Consultations",
     icon: Briefcase,
-    who: "Lawyers, accountants, consultants, visa agents. Trust is the product.",
+    who: "Lawyers, accountants, consultants, immigration advisers. Trust is the product.",
     quote: "\"Half my free consultations are people who will never hire me.\"",
     fix: [
       "Expert content and case stories that show how you think",
@@ -229,6 +212,9 @@ export const CLIENT_MODELS: ClientModel[] = [
       "A paid or pre-screened discovery call, booked online",
     ],
     metric: "Qualified consultations",
+    lk: {
+      who: "Lawyers, accountants, consultants, visa agents. Trust is the product.",
+    },
   },
   {
     id: "memberships",
@@ -247,14 +233,22 @@ export const CLIENT_MODELS: ClientModel[] = [
     id: "callouts",
     label: "Call-outs & urgent jobs",
     icon: Zap,
-    who: "Plumbers, electricians, AC repair, vets, towing. When they need you, they need you now.",
+    who: "Plumbers, electricians, HVAC, locksmiths, vets. When they need you, they need you now.",
     quote: "\"If I miss the call while I'm on a job, they ring the next number.\"",
     fix: [
       "Top spots in Google Maps and \"near me\" searches",
-      "Click-to-call and WhatsApp buttons everywhere",
+      "Click-to-call and text buttons everywhere",
       "A missed-call auto-reply that books them in before they move on",
     ],
     metric: "Calls answered or booked",
+    lk: {
+      who: "Plumbers, electricians, AC repair, vets, towing. When they need you, they need you now.",
+      fix: [
+        "Top spots in Google Maps and \"near me\" searches",
+        "Click-to-call and WhatsApp buttons everywhere",
+        "A missed-call auto-reply that books them in before they move on",
+      ],
+    },
   },
 ];
 
@@ -358,7 +352,7 @@ export const TYPE_PHOTO_CREDITS: Record<string, string> = {
   "laundry": "23coWmkTNSg",
 };
 
-export const SERVICE_TYPES: ServiceType[] = [
+export const SERVICE_TYPES: Localized<ServiceType>[] = [
   /* Health & medical */
   {
     id: "clinics",
@@ -366,7 +360,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "Clinics & medical centres",
     icon: Stethoscope,
     tint: "#2f7ee8",
-    examples: "GPs, channelling centres, specialists",
+    examples: "GP practices, walk-in clinics, specialists",
     model: "appointments",
     goal: "Fill every session and stop the phone ringing off the hook for \"is the doctor in?\"",
     headache: "\"Our receptionist spends the whole morning answering the same three questions.\"",
@@ -376,12 +370,21 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Location, parking and opening hours",
     ],
     weBuild: [
-      "Doctor profiles with session times and online channelling",
+      "Doctor profiles with session times and online booking",
       "Instant replies for availability, fees and directions",
       "Reminders before each session, with easy rescheduling",
       "Careful, compliant health content for local search",
     ],
     measure: ["Booked appointments", "Calls saved per day"],
+    lk: {
+      examples: "GPs, channelling centres, specialists",
+      weBuild: [
+        "Doctor profiles with session times and online channelling",
+        "Instant replies for availability, fees and directions",
+        "Reminders before each session, with easy rescheduling",
+        "Careful, compliant health content for local search",
+      ],
+    },
   },
   {
     id: "dental",
@@ -529,10 +532,10 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "Bridal & makeup artists",
     icon: Flower2,
     tint: "#c26bd6",
-    examples: "Bridal dressers, makeup artists, mehendi",
+    examples: "Bridal hair, makeup artists, henna",
     model: "quotes",
     goal: "Book the wedding season months ahead, with a deposit on every date.",
-    headache: "\"Brides ask about dates, then I chase them for weeks for the advance.\"",
+    headache: "\"Brides ask about dates, then I chase them for weeks for the deposit.\"",
     clientsCheck: [
       "Your bridal looks, in photos and video",
       "Package prices and what's included",
@@ -545,6 +548,10 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Content and ads around the wedding season",
     ],
     measure: ["Dates booked with deposit", "Enquiry-to-booking rate"],
+    lk: {
+      examples: "Bridal dressers, makeup artists, mehendi",
+      headache: "\"Brides ask about dates, then I chase them for weeks for the advance.\"",
+    },
   },
   {
     id: "aesthetic",
@@ -572,13 +579,13 @@ export const SERVICE_TYPES: ServiceType[] = [
   {
     id: "spa",
     sector: "beauty",
-    label: "Spas, Ayurveda & wellness",
+    label: "Spas & wellness",
     icon: Leaf,
     tint: "#3a9b5c",
-    examples: "Day spas, Ayurveda centres, massage",
+    examples: "Day spas, massage, wellness centres",
     model: "appointments",
     goal: "Fill weekday slots and turn one visit into a monthly ritual.",
-    headache: "\"We're full on public holidays and quiet the rest of the month.\"",
+    headache: "\"We're full at weekends and on holidays, and quiet the rest of the month.\"",
     clientsCheck: [
       "The treatments, the space and the feeling",
       "Prices, duration and packages for couples or groups",
@@ -591,6 +598,11 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Off-peak offers for regulars and corporate clients",
     ],
     measure: ["Weekday bookings", "Voucher sales"],
+    lk: {
+      label: "Spas, Ayurveda & wellness",
+      examples: "Day spas, Ayurveda centres, massage",
+      headache: "\"We're full on public holidays and quiet the rest of the month.\"",
+    },
   },
   {
     id: "fitness",
@@ -692,7 +704,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "Insurance & financial advisors",
     icon: ShieldCheck,
     tint: "#2f7ee8",
-    examples: "Insurance agents, leasing, investment advisors",
+    examples: "Insurance agents, mortgage brokers, financial planners",
     model: "consultations",
     goal: "Get warm leads who want advice, not cold numbers to chase.",
     headache: "\"I'm still buying lead lists and calling strangers.\"",
@@ -708,6 +720,9 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Renewal and policy-review reminders for every client",
     ],
     measure: ["Inbound leads", "Renewal rate"],
+    lk: {
+      examples: "Insurance agents, leasing, investment advisors",
+    },
   },
   {
     id: "architects",
@@ -768,7 +783,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     goal: "Get serious buyers to viewings, and sellers to list with you.",
     headache: "\"I get 200 messages per listing. Ten are serious, and I can't tell which.\"",
     clientsCheck: [
-      "Full listing details: price, size, deeds, photos and location",
+      "Full listing details: price, size, floor plan, photos and location",
       "That you're a real, established agent",
       "A quick way to book a viewing",
     ],
@@ -779,14 +794,21 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Seller pages that win new listings",
     ],
     measure: ["Qualified buyer leads", "Viewings booked"],
+    lk: {
+      clientsCheck: [
+        "Full listing details: price, size, deeds, photos and location",
+        "That you're a real, established agent",
+        "A quick way to book a viewing",
+      ],
+    },
   },
   {
     id: "trades",
     sector: "property",
-    label: "Plumbers, electricians & AC",
+    label: "Plumbers, electricians & HVAC",
     icon: Wrench,
     tint: "#e8833a",
-    examples: "Plumbing, electrical, AC service, CCTV",
+    examples: "Plumbing, electrical, heating & cooling, locksmiths",
     model: "callouts",
     goal: "Be the first call for jobs near you, and the contact they save for next time.",
     headache: "\"I'm under a sink when the phone rings. By the time I call back, they've found someone else.\"",
@@ -797,11 +819,22 @@ export const SERVICE_TYPES: ServiceType[] = [
     ],
     weBuild: [
       "A Google Business Profile that ranks for \"near me\"",
-      "Missed-call auto-replies on WhatsApp",
+      "Missed-call auto-replies by text",
       "A job request form with photos of the problem",
-      "Service reminders for AC cleaning and maintenance",
+      "Service reminders for boiler, heating and AC maintenance",
     ],
-    measure: ["Calls and WhatsApp leads", "Repeat jobs"],
+    measure: ["Calls and text leads", "Repeat jobs"],
+    lk: {
+      label: "Plumbers, electricians & AC",
+      examples: "Plumbing, electrical, AC service, CCTV",
+      weBuild: [
+        "A Google Business Profile that ranks for \"near me\"",
+        "Missed-call auto-replies on WhatsApp",
+        "A job request form with photos of the problem",
+        "Service reminders for AC cleaning and maintenance",
+      ],
+      measure: ["Calls and WhatsApp leads", "Repeat jobs"],
+    },
   },
   {
     id: "cleaning",
@@ -878,7 +911,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "Movers & transport",
     icon: Truck,
     tint: "#6b7280",
-    examples: "House movers, lorries, office relocation",
+    examples: "Home removals, man and van, office relocation",
     model: "quotes",
     goal: "Give fast, clear quotes and win the job on the first reply.",
     headache: "\"Every move is a long phone call just to give a price.\"",
@@ -894,19 +927,22 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Search pages for each city and route",
     ],
     measure: ["Quotes sent", "Jobs booked"],
+    lk: {
+      examples: "House movers, lorries, office relocation",
+    },
   },
 
   /* Education & training */
   {
     id: "tuition",
     sector: "education",
-    label: "Tuition classes & tutors",
+    label: "Tutors & tutoring centres",
     icon: BookOpen,
     tint: "#c40202",
-    examples: "O/L, A/L, Cambridge, Edexcel, primary",
+    examples: "GCSE, A-level, SAT, NAPLAN, primary",
     model: "enrolments",
-    goal: "Fill every batch before the term starts, and keep students to the exam.",
-    headache: "\"Parents ask about fees and timetables in 50 different WhatsApp chats.\"",
+    goal: "Fill every class before the term starts, and keep students to the exam.",
+    headache: "\"Parents ask about fees and timetables in 50 different emails and texts.\"",
     clientsCheck: [
       "Results from past students",
       "Class times, location, online option and fees",
@@ -914,11 +950,24 @@ export const SERVICE_TYPES: ServiceType[] = [
     ],
     weBuild: [
       "A class site with timetables, fees and online registration",
-      "Seminar and free-class sign-ups that fill the next batch",
-      "Parent updates and fee reminders on WhatsApp",
+      "Free trial lessons and open days that fill the next term",
+      "Parent updates and fee reminders by email and text",
       "Results pages and student stories after each exam",
     ],
-    measure: ["Registrations per batch", "Fee collection on time"],
+    measure: ["Registrations per term", "Fee collection on time"],
+    lk: {
+      label: "Tuition classes & tutors",
+      examples: "O/L, A/L, Cambridge, Edexcel, primary",
+      goal: "Fill every batch before the term starts, and keep students to the exam.",
+      headache: "\"Parents ask about fees and timetables in 50 different WhatsApp chats.\"",
+      weBuild: [
+        "A class site with timetables, fees and online registration",
+        "Seminar and free-class sign-ups that fill the next batch",
+        "Parent updates and fee reminders on WhatsApp",
+        "Results pages and student stories after each exam",
+      ],
+      measure: ["Registrations per batch", "Fee collection on time"],
+    },
   },
   {
     id: "schools",
@@ -949,9 +998,9 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "IELTS, language & exam prep",
     icon: Languages,
     tint: "#2f7ee8",
-    examples: "IELTS, PTE, Japanese, Korean, German",
+    examples: "IELTS, ESL, Spanish, Mandarin, French",
     model: "enrolments",
-    goal: "Turn people dreaming of going abroad into enrolled, committed students.",
+    goal: "Turn curious learners into enrolled, committed students.",
     headache: "\"They ask about the course, then go quiet for months.\"",
     clientsCheck: [
       "Band scores and results from past students",
@@ -962,9 +1011,19 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Course pages with outcomes, schedules and fees",
       "Free mock tests and level checks that capture leads",
       "Nurture messages until the next intake opens",
-      "Success stories from students now abroad",
+      "Success stories and score results from past students",
     ],
     measure: ["Mock test sign-ups", "Enrolments"],
+    lk: {
+      examples: "IELTS, PTE, Japanese, Korean, German",
+      goal: "Turn people dreaming of going abroad into enrolled, committed students.",
+      weBuild: [
+        "Course pages with outcomes, schedules and fees",
+        "Free mock tests and level checks that capture leads",
+        "Nurture messages until the next intake opens",
+        "Success stories from students now abroad",
+      ],
+    },
   },
   {
     id: "skills",
@@ -1043,7 +1102,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "Photographers & videographers",
     icon: Camera,
     tint: "#16161a",
-    examples: "Wedding, pre-shoot, corporate, product",
+    examples: "Wedding, engagement, corporate, product",
     model: "quotes",
     goal: "Book your dream shoots at your real price, not the cheapest in the group.",
     headache: "\"People only ask the price and compare me with someone half my rate.\"",
@@ -1056,9 +1115,18 @@ export const SERVICE_TYPES: ServiceType[] = [
       "A fast portfolio site organised by type of shoot",
       "Packages with a date check and deposit",
       "Client galleries and review requests after delivery",
-      "Search pages for \"wedding photographer in Kandy\" and similar",
+      "Search pages for \"wedding photographer in Brighton\" and similar",
     ],
     measure: ["Booked dates", "Average package value"],
+    lk: {
+      examples: "Wedding, pre-shoot, corporate, product",
+      weBuild: [
+        "A fast portfolio site organised by type of shoot",
+        "Packages with a date check and deposit",
+        "Client galleries and review requests after delivery",
+        "Search pages for \"wedding photographer in Kandy\" and similar",
+      ],
+    },
   },
   {
     id: "wedding-planners",
@@ -1198,9 +1266,17 @@ export const SERVICE_TYPES: ServiceType[] = [
       "A trust-first website with licences and team profiles",
       "An eligibility checker that qualifies leads",
       "Consultation booking and case status updates",
-      "Video testimonials from clients now abroad",
+      "Video testimonials from clients who made the move",
     ],
     measure: ["Eligible leads", "Files opened"],
+    lk: {
+      weBuild: [
+        "A trust-first website with licences and team profiles",
+        "An eligibility checker that qualifies leads",
+        "Consultation booking and case status updates",
+        "Video testimonials from clients now abroad",
+      ],
+    },
   },
   {
     id: "study-abroad",
@@ -1231,7 +1307,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     label: "Recruitment & staffing",
     icon: UserCheck,
     tint: "#b7793a",
-    examples: "Job agencies, foreign employment, manpower",
+    examples: "Recruitment agencies, temp staffing, executive search",
     model: "consultations",
     goal: "Attract both sides: good candidates and companies that hire.",
     headache: "\"We get hundreds of CVs, and still can't fill the jobs clients need.\"",
@@ -1243,10 +1319,19 @@ export const SERVICE_TYPES: ServiceType[] = [
     weBuild: [
       "A jobs board with filters and online applications",
       "Separate employer pages and hiring requests",
-      "Candidate screening forms and WhatsApp updates",
+      "Candidate screening forms and email updates",
       "LinkedIn and Meta campaigns for hard-to-fill roles",
     ],
     measure: ["Qualified applicants", "Employer requests"],
+    lk: {
+      examples: "Job agencies, foreign employment, manpower",
+      weBuild: [
+        "A jobs board with filters and online applications",
+        "Separate employer pages and hiring requests",
+        "Candidate screening forms and WhatsApp updates",
+        "LinkedIn and Meta campaigns for hard-to-fill roles",
+      ],
+    },
   },
 
   /* Care & everyday */
@@ -1305,7 +1390,7 @@ export const SERVICE_TYPES: ServiceType[] = [
     examples: "Groomers, boarding, training, pet sitters",
     model: "appointments",
     goal: "Booked out every holiday season, with regulars all year.",
-    headache: "\"Everyone wants boarding over Avurudu and Christmas, and nobody books early.\"",
+    headache: "\"Everyone wants boarding over Christmas and the summer holidays, and nobody books early.\"",
     clientsCheck: [
       "Clean, safe spaces and caring staff",
       "Prices by size and breed",
@@ -1318,6 +1403,9 @@ export const SERVICE_TYPES: ServiceType[] = [
       "Happy pet photos and reviews",
     ],
     measure: ["Bookings", "Repeat grooming visits"],
+    lk: {
+      headache: "\"Everyone wants boarding over Avurudu and Christmas, and nobody books early.\"",
+    },
   },
   {
     id: "laundry",
@@ -1360,16 +1448,16 @@ export const SEARCH_ALIASES: Record<string, string> = {
   legal: "lawyer attorney law firm notary",
   accounting: "accountant audit bookkeeping tax",
   consultants: "coach consultant consulting mentor hr",
-  finance: "insurance leasing loans investment advisor",
+  finance: "insurance leasing loans investment advisor mortgage broker planner",
   architects: "architect interior designer landscaping",
   agencies: "agency it software marketing security b2b",
   "real-estate": "property land broker realtor rentals apartments",
-  trades: "plumber electrician ac air conditioning cctv handyman repair",
+  trades: "plumber electrician ac air conditioning cctv handyman repair hvac heating boiler locksmith",
   cleaning: "cleaner pest control housekeeping",
   construction: "builder contractor renovation roofing tiling masonry",
   solar: "solar panels smart home water purifier",
-  movers: "moving relocation lorry transport",
-  tuition: "tutor teacher classes al ol a/l o/l math science",
+  movers: "moving relocation lorry transport removals man van",
+  tuition: "tutor teacher classes al ol a/l o/l math science tutoring gcse a-level sat naplan",
   schools: "school preschool montessori nursery kindergarten",
   language: "ielts pte english japanese korean german french",
   skills: "driving school vocational it course",
@@ -1398,11 +1486,15 @@ export interface StoryMoment {
   with: string;
 }
 
-export const ENQUIRY_STORY: StoryMoment[] = [
+export const ENQUIRY_STORY: Localized<StoryMoment>[] = [
   {
     time: "Mon 21:47",
-    without: "Nadeesha messages: \"How much for braces? Do you have evening slots?\" Your phone is on silent. You're having dinner.",
-    with: "Nadeesha messages the same question. In seconds she gets the price range, payment-plan options and a booking link with evening slots.",
+    without: "Sarah messages: \"How much for braces? Do you have evening slots?\" Your phone is on silent. You're having dinner.",
+    with: "Sarah messages the same question. In seconds she gets the price range, payment-plan options and a booking link with evening slots.",
+    lk: {
+      without: "Nadeesha messages: \"How much for braces? Do you have evening slots?\" Your phone is on silent. You're having dinner.",
+      with: "Nadeesha messages the same question. In seconds she gets the price range, payment-plan options and a booking link with evening slots.",
+    },
   },
   {
     time: "Mon 21:52",
@@ -1426,14 +1518,15 @@ export const ENQUIRY_STORY: StoryMoment[] = [
   },
   {
     time: "6 months on",
-    without: "Nadeesha is telling her friends about the other clinic.",
+    without: "Sarah is telling her friends about the other clinic.",
+    lk: { without: "Nadeesha is telling her friends about the other clinic." },
     with: "She's left a 5-star review, booked her check-up and sent two friends your way.",
   },
 ];
 
 /* ── Features ─────────────────────────────────────────────────────────── */
 
-export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
+export const FEATURES: Localized<{ icon: LucideIcon; title: string; body: string }>[] = [
   {
     icon: Award,
     title: "A website that earns trust",
@@ -1452,7 +1545,8 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: MessageCircle,
     title: "Instant replies",
-    body: "Answers to \"how much?\" and \"are you open?\" in seconds, on WhatsApp, Messenger and Instagram.",
+    body: "Answers to \"how much?\" and \"are you open?\" in seconds, by text, Instagram, Messenger and WhatsApp.",
+    lk: { body: "Answers to \"how much?\" and \"are you open?\" in seconds, on WhatsApp, Messenger and Instagram." },
   },
   {
     icon: ClipboardList,
@@ -1477,7 +1571,8 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: CreditCard,
     title: "Deposits & payments",
-    body: "Card, bank transfer and payment links that lock in bookings and cut no-shows.",
+    body: "Card, Apple Pay and payment links that lock in bookings and cut no-shows.",
+    lk: { body: "Card, bank transfer and payment links that lock in bookings and cut no-shows." },
   },
   {
     icon: FileText,
@@ -1487,7 +1582,8 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: PhoneCall,
     title: "Missed-call rescue",
-    body: "Miss a call while you're with a client? They get a WhatsApp with a booking link straight away.",
+    body: "Miss a call while you're with a client? They get a text with a booking link straight away.",
+    lk: { body: "Miss a call while you're with a client? They get a WhatsApp with a booking link straight away." },
   },
   {
     icon: BarChart3,
@@ -1548,7 +1644,7 @@ export const CLIENT_JOURNEY: JourneyStep[] = [
 
 /* ── Process ──────────────────────────────────────────────────────────── */
 
-export const PROCESS: { icon: LucideIcon; title: string; body: string; youGet: string }[] = [
+export const PROCESS: Localized<{ icon: LucideIcon; title: string; body: string; youGet: string }>[] = [
   {
     icon: ClipboardList,
     title: "Map your client path",
@@ -1564,7 +1660,8 @@ export const PROCESS: { icon: LucideIcon; title: string; body: string; youGet: s
   {
     icon: Zap,
     title: "Switch on the system",
-    body: "Booking, instant replies, reminders and a lead pipeline, connected to WhatsApp and your calendar.",
+    body: "Booking, instant replies, reminders and a lead pipeline, connected to your phone, inbox and calendar.",
+    lk: { body: "Booking, instant replies, reminders and a lead pipeline, connected to WhatsApp and your calendar." },
     youGet: "Every enquiry answered and tracked from day one",
   },
   {

@@ -21,9 +21,10 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import { HOSPITALITY_MARKETS, type HospitalityMarket } from "./markets";
 
 /*
- * Hero illustration for /for/hospitality. A fictional villa's website, with
+ * Hero illustration for the hospitality pages (per-market copy in ./markets). A fictional villa's website, with
  * the page's promises around it as real-looking UI: WhatsApp enquiries on a
  * phone, a direct booking notification, reviews and a direct-booking report.
  * The "site" keeps its own light palette in both themes, like a screenshot.
@@ -139,25 +140,24 @@ export function usePointerParallax(): Pointer {
 const ROOMS = [
   {
     name: "Ocean Suite",
-    price: "$180",
     image: "/assets/Images/hospitality/room-ocean-suite.jpg",
     rating: "4.9",
   },
   {
     name: "Garden Villa",
-    price: "$220",
     image: "/assets/Images/hospitality/room-garden-villa.jpg",
     rating: "4.8",
   },
   {
     name: "Pool House",
-    price: "$260",
     image: "/assets/Images/hospitality/room-pool-house.jpg",
     rating: "5.0",
   },
 ];
 
-function VillaSite() {
+type Showcase = (typeof HOSPITALITY_MARKETS)[HospitalityMarket]["showcase"];
+
+function VillaSite({ showcase }: { showcase: Showcase }) {
   return (
     <div className="@container overflow-hidden rounded-[1.1rem] bg-white text-[#16161a] shadow-[0_40px_90px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10">
       {/* Browser chrome */}
@@ -169,7 +169,7 @@ function VillaSite() {
         </span>
         <span className="mx-auto flex w-full max-w-[16rem] items-center justify-center gap-1.5 rounded-md bg-white px-3 py-1 text-[0.62rem] text-[#55555c] ring-1 ring-black/5">
           <Lock className="size-2.5" />
-          yourvilla.lk
+          {showcase.domain}
         </span>
         <RotateCw className="size-3 text-[#8a8a90]" />
       </div>
@@ -187,7 +187,7 @@ function VillaSite() {
         </span>
         <span className="flex items-center gap-2">
           <span className="hidden items-center gap-0.5 rounded-full px-2 py-0.5 text-[0.55rem] font-semibold text-[#55555c] ring-1 ring-black/10 sm:flex">
-            EN · USD <ChevronDown className="size-2.5" />
+            {showcase.currency} <ChevronDown className="size-2.5" />
           </span>
           <span className="rounded-full bg-[#16161a] px-2.5 py-1 text-[0.55rem] font-semibold text-white">
             Book now
@@ -213,7 +213,7 @@ function VillaSite() {
           <div className="absolute left-5 top-5 max-w-[15rem] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:left-7 sm:top-7">
             <p className="flex items-center gap-1 text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-white/85">
               <MapPin className="size-2.5" />
-              Mirissa, Sri Lanka
+              {showcase.location}
             </p>
             <p className="mt-1.5 font-serif text-[1.45rem] leading-[1.05] sm:text-[1.8rem]">
               Your own pool, steps from the beach
@@ -260,7 +260,7 @@ function VillaSite() {
           </p>
         </div>
         <div className="mt-2.5 grid grid-cols-3 gap-2">
-          {ROOMS.map((room) => (
+          {ROOMS.map((room, i) => (
             <div key={room.name} className="overflow-hidden rounded-lg ring-1 ring-black/5">
               <div className="relative h-12 overflow-hidden bg-[#e4e4e9] sm:h-16">
                 <Image
@@ -278,7 +278,7 @@ function VillaSite() {
               <div className="px-2 py-1.5">
                 <p className="truncate text-[0.6rem] font-semibold">{room.name}</p>
                 <p className="text-[0.52rem] text-[#8a8a90]">
-                  from <span className="font-semibold text-[#16161a]">{room.price}</span> / night
+                  from <span className="font-semibold text-[#16161a]">{showcase.rooms[i]}</span> / night
                 </p>
               </div>
             </div>
@@ -291,7 +291,7 @@ function VillaSite() {
 
 /* ── Things around the site ──────────────────────────────────────────── */
 
-function WhatsAppPhone() {
+function WhatsAppPhone({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[8.25rem] rounded-[1.6rem] bg-[#0d0d10] p-[5px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:w-[10.5rem]">
       <div className="relative overflow-hidden rounded-[1.3rem] bg-[#efeae2]">
@@ -315,11 +315,11 @@ function WhatsAppPhone() {
             <span className="mt-0.5 block text-right text-[0.42rem] text-[#667781]">09:41 ✓✓</span>
           </span>
           <span className="max-w-[88%] rounded-lg rounded-tl-none bg-white px-2 py-1.5 shadow-sm">
-            Yes, it is! 3 nights from $540, breakfast included.
+            Yes, it is! 3 nights from {showcase.total}, breakfast included.
             <span className="mt-1 block overflow-hidden rounded-md bg-[#f0f2f5]">
               <span className="block h-6 bg-[linear-gradient(180deg,#c4566a,#f9c27a)]" />
               <span className="block px-1.5 py-1 text-[0.48rem] font-semibold text-[#027eb5]">
-                yourvilla.lk/book
+                {showcase.domain}/book
               </span>
             </span>
             <span className="mt-0.5 block text-right text-[0.42rem] text-[#667781]">09:42</span>
@@ -340,7 +340,7 @@ function WhatsAppPhone() {
   );
 }
 
-function BookingNotification() {
+function BookingNotification({ showcase }: { showcase: Showcase }) {
   return (
     <div className="flex w-[13.5rem] items-start gap-2.5 rounded-2xl bg-white p-2.5 text-[#16161a] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/5 sm:w-[15.5rem]">
       <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#c40202] text-white">
@@ -351,7 +351,7 @@ function BookingNotification() {
           <span className="text-[0.62rem] font-semibold">New direct booking</span>
           <span className="text-[0.5rem] text-[#8a8a90]">now</span>
         </span>
-        <span className="block text-[0.58rem] text-[#55555c]">Ocean Suite · 3 nights · $540</span>
+        <span className="block text-[0.58rem] text-[#55555c]">Ocean Suite · 3 nights · {showcase.total}</span>
         <span className="mt-1 inline-flex rounded-full bg-[#e7f6ec] px-1.5 py-0.5 text-[0.5rem] font-semibold text-[#1f8a4c]">
           0% commission paid
         </span>
@@ -360,7 +360,7 @@ function BookingNotification() {
   );
 }
 
-function ReviewsCard() {
+function ReviewsCard({ showcase }: { showcase: Showcase }) {
   return (
     <div className="w-[11rem] rounded-2xl bg-white p-3 text-[#16161a] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/5">
       <div className="flex items-center gap-2">
@@ -383,7 +383,7 @@ function ReviewsCard() {
         </span>
       </div>
       <p className="mt-1.5 text-[0.55rem] leading-snug text-[#55555c]">
-        &ldquo;Booked on their site, and the host replied on WhatsApp in minutes.&rdquo;
+        &ldquo;{showcase.review}&rdquo;
       </p>
     </div>
   );
@@ -428,7 +428,8 @@ function DirectShareCard() {
 }
 
 /** The full composition. Decorative: the page text says the same things. */
-export function HeroShowcase() {
+export function HeroShowcase({ market }: { market: HospitalityMarket }) {
+  const { showcase } = HOSPITALITY_MARKETS[market];
   const pointer = usePointerParallax();
   // The site leans a few degrees toward the pointer, like a card on a table.
   const rotateY = useTransform(pointer.x, (v) => v * 7);
@@ -460,7 +461,7 @@ export function HeroShowcase() {
           style={{ rotateX, rotateY, x: siteX, y: siteY, transformPerspective: 1400 }}
           className="will-change-transform"
         >
-          <VillaSite />
+          <VillaSite showcase={showcase} />
         </motion.div>
       </motion.div>
 
@@ -474,7 +475,7 @@ export function HeroShowcase() {
         phase={0}
         className="absolute left-0 top-0 z-20 sm:-left-2 lg:-left-10"
       >
-        <BookingNotification />
+        <BookingNotification showcase={showcase} />
       </Floating>
 
       <Floating
@@ -500,7 +501,7 @@ export function HeroShowcase() {
         phase={4.1}
         className="absolute bottom-0 left-0 z-20 hidden sm:block lg:-left-12"
       >
-        <ReviewsCard />
+        <ReviewsCard showcase={showcase} />
       </Floating>
 
       <Floating
@@ -513,7 +514,7 @@ export function HeroShowcase() {
         phase={1.2}
         className="absolute -bottom-2 -right-1 z-30 sm:-right-4 lg:-right-12"
       >
-        <WhatsAppPhone />
+        <WhatsAppPhone showcase={showcase} />
       </Floating>
     </div>
   );

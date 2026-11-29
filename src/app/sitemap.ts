@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SRI_LANKA_PAGES } from "@/app/for/[type]/_components/marketMeta";
 import { NODES } from "@/app/growth-map/(GrowthPathMap)/data/nodes";
 import { CURATED_BUNDLES } from "@/app/growth-map/(GrowthPathMap)/data/resolver";
 import { AUDIENCE_ORDER, STAGE_ORDER, audienceHref, stageHref } from "@/config/audiences";
@@ -66,6 +67,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       path: audienceHref(id),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...SRI_LANKA_PAGES.map(({ path }) => ({
+      path,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...STAGE_ORDER.map((id) => ({
       path: stageHref(id),

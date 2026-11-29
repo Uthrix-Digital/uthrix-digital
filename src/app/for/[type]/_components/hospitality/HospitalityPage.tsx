@@ -16,8 +16,9 @@ import { SectionHead } from "@/app/for/[type]/_components/SectionHead";
 import { BusinessTypeExplorer } from "./BusinessTypeExplorer";
 import { FEATURES, GUEST_JOURNEY, PROCESS } from "./data";
 import { HospitalityHero } from "./HospitalityHero";
+import { HOSPITALITY_MARKETS, type HospitalityMarket } from "./markets";
 
-function TypesSection() {
+function TypesSection({ market }: { market: HospitalityMarket }) {
   return (
     <section
       id="types"
@@ -29,7 +30,7 @@ function TypesSection() {
           id="hosp-types"
           eyebrow="Every kind of tourism business"
           title="Which one are you?"
-          body="A safari jeep and a city hotel don't need the same website. Pick your business to see what your guests look for, what we build and how we measure it."
+          body={HOSPITALITY_MARKETS[market].typesBody}
         />
         <Suspense
           fallback={
@@ -39,14 +40,17 @@ function TypesSection() {
             />
           }
         >
-          <BusinessTypeExplorer />
+          <BusinessTypeExplorer market={market} />
         </Suspense>
       </div>
     </section>
   );
 }
 
-function FeaturesSection() {
+function FeaturesSection({ market }: { market: HospitalityMarket }) {
+  const overrides = HOSPITALITY_MARKETS[market].features;
+  const features = FEATURES.map((f) => ({ ...f, ...overrides[f.title] }));
+
   return (
     <section aria-labelledby="hosp-features" className="bg-foreground text-background">
       <div className={SECTION}>
@@ -58,7 +62,7 @@ function FeaturesSection() {
           body="The things that make a traveller trust you and book, built in from the start. Not add-ons you discover later."
         />
         <ul className="grid gap-px overflow-hidden rounded-card-lg border border-background/15 bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map(({ icon: Icon, title, body }, i) => (
+          {features.map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="bg-foreground">
               <Reveal delay={(i % 4) * 0.05} className="flex h-full flex-col gap-4 p-6 sm:p-7">
                 <span className="flex size-11 items-center justify-center rounded-full border border-background/20 text-brand-bright">
@@ -75,7 +79,9 @@ function FeaturesSection() {
   );
 }
 
-function JourneySection() {
+function JourneySection({ market }: { market: HospitalityMarket }) {
+  const { searchExample } = HOSPITALITY_MARKETS[market];
+
   return (
     <section aria-labelledby="hosp-journey">
       <div className={SECTION}>
@@ -103,7 +109,9 @@ function JourneySection() {
                   <p className="font-archivo-black text-2xl uppercase tracking-[-0.05em]">
                     {step.moment}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/70">{step.guest}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-foreground/70">
+                    {step.moment === "Search" ? searchExample : step.guest}
+                  </p>
                   <p className="mt-4 border-t border-border pt-4 text-sm font-semibold leading-snug">
                     {step.weDo}
                   </p>
@@ -127,7 +135,9 @@ function JourneySection() {
   );
 }
 
-function ProcessSection() {
+function ProcessSection({ market }: { market: HospitalityMarket }) {
+  const { buildStep } = HOSPITALITY_MARKETS[market];
+
   return (
     <section aria-labelledby="hosp-process" className="border-t border-border">
       <div className={SECTION}>
@@ -148,7 +158,9 @@ function ProcessSection() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-6 text-xl font-semibold tracking-[-0.03em]">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/70">{step.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/70">
+                  {step.title === "Build & connect" ? buildStep : step.body}
+                </p>
                 <p className="mt-auto pt-6 text-sm">
                   <span className="mr-2 inline-block size-2 rounded-full bg-brand-bright align-middle" />
                   <span className="font-semibold">{step.youGet}</span>
@@ -171,22 +183,27 @@ function ProcessSection() {
   );
 }
 
-/** /for/hospitality: the tourism-specific landing page. */
-export function HospitalityPage() {
+/**
+ * The tourism-specific landing page, in each market: /for/hospitality
+ * (global) and /for/hospitality/sri-lanka. Same design; the wording that
+ * differs comes from `./markets`.
+ */
+export function HospitalityPage({ market }: { market: HospitalityMarket }) {
   return (
     <div className="bg-background text-foreground">
-      <HospitalityHero />
-      <TypesSection />
-      <FeaturesSection />
-      <JourneySection />
+      <HospitalityHero market={market} />
+      <TypesSection market={market} />
+      <FeaturesSection market={market} />
+      <JourneySection market={market} />
       <AudienceStageSection
         id="hospitality"
+        market={market}
         intro="Whatever kind of tourism business you run, the right next step depends on where you are today. Pick the stage that sounds most like you."
       />
-      <ProcessSection />
+      <ProcessSection market={market} />
       <AudienceProofSection id="hospitality" />
-      <AudienceFaqSection id="hospitality" />
-      <AudienceEnquireSection id="hospitality" />
+      <AudienceFaqSection id="hospitality" market={market} />
+      <AudienceEnquireSection id="hospitality" market={market} />
     </div>
   );
 }

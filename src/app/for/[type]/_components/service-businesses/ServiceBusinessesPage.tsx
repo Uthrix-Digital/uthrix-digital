@@ -15,12 +15,13 @@ import {
   CLIENT_MODELS,
   FEATURES,
   PROCESS,
-  QUESTIONS,
   SERVICE_TYPES,
   SILENT_QUESTIONS,
 } from "./data";
+import { localizeAll, type Market } from "@/config/markets";
 import { EnquiryStory } from "./EnquiryStory";
 import { ServiceExplorer } from "./ServiceExplorer";
+import { SERVICES_MARKETS } from "./markets";
 import { ServicesHero } from "./ServicesHero";
 
 /* ── The question wall ────────────────────────────────────────────────── */
@@ -56,8 +57,9 @@ function QuestionRow({ items, reverse = false }: { items: string[]; reverse?: bo
   );
 }
 
-function QuestionWallSection() {
-  const half = Math.ceil(QUESTIONS.length / 2);
+function QuestionWallSection({ market }: { market: Market }) {
+  const { questions } = SERVICES_MARKETS[market];
+  const half = Math.ceil(questions.length / 2);
   return (
     <section aria-labelledby="services-questions" className="overflow-hidden bg-foreground text-background">
       <div className="mx-auto grid w-full max-w-[100rem] gap-6 px-[clamp(1.25rem,5vw,5rem)] pb-8 pt-[clamp(3rem,6vw,5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.8fr)] lg:items-end lg:gap-16">
@@ -86,8 +88,8 @@ function QuestionWallSection() {
         aria-hidden="true"
         className="comment-marquee-wrap grid gap-3 pb-[clamp(3rem,6vw,5rem)] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
       >
-        <QuestionRow items={QUESTIONS.slice(0, half)} />
-        <QuestionRow items={QUESTIONS.slice(half)} reverse />
+        <QuestionRow items={questions.slice(0, half)} />
+        <QuestionRow items={questions.slice(half)} reverse />
       </div>
     </section>
   );
@@ -145,7 +147,7 @@ function SilentQuestionsSection() {
 
 /* ── What service you offer ───────────────────────────────────────────── */
 
-function TypesSection() {
+function TypesSection({ market }: { market: Market }) {
   return (
     <section
       id="types"
@@ -167,7 +169,7 @@ function TypesSection() {
             />
           }
         >
-          <ServiceExplorer />
+          <ServiceExplorer market={market} />
         </Suspense>
       </div>
     </section>
@@ -176,7 +178,7 @@ function TypesSection() {
 
 /* ── How clients come to you ──────────────────────────────────────────── */
 
-function ModelsSection() {
+function ModelsSection({ market }: { market: Market }) {
   return (
     <section id="models" aria-labelledby="services-models" className="scroll-mt-20 border-t border-border">
       <div className={SECTION}>
@@ -187,7 +189,7 @@ function ModelsSection() {
           body="How a client says yes changes where you lose them. Most businesses use one or two of these. We build around yours, so the right person gets from first message to paid client without falling through a gap."
         />
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {CLIENT_MODELS.map(({ id, label, icon: Icon, who, quote, fix, metric }, i) => (
+          {localizeAll(CLIENT_MODELS, market).map(({ id, label, icon: Icon, who, quote, fix, metric }, i) => (
             <li key={id}>
               <Reveal
                 delay={(i % 3) * 0.06}
@@ -232,7 +234,7 @@ function ModelsSection() {
 
 /* ── One enquiry, two endings ─────────────────────────────────────────── */
 
-function StorySection() {
+function StorySection({ market }: { market: Market }) {
   return (
     <section aria-labelledby="services-story" className="border-t border-border bg-surface-raised">
       <div className={SECTION}>
@@ -242,7 +244,7 @@ function StorySection() {
           title="It's 9:47 pm. A client messages."
           body="Same clinic. Same dentists. Same prices. The only difference is what happens after the message arrives. Switch between the two endings and follow one enquiry for six months."
         />
-        <EnquiryStory />
+        <EnquiryStory market={market} />
       </div>
     </section>
   );
@@ -250,7 +252,7 @@ function StorySection() {
 
 /* ── Features ─────────────────────────────────────────────────────────── */
 
-function FeaturesSection() {
+function FeaturesSection({ market }: { market: Market }) {
   return (
     <section aria-labelledby="services-features" className="bg-foreground text-background">
       <div className={SECTION}>
@@ -262,7 +264,7 @@ function FeaturesSection() {
           body="The trust, the booking and the follow-up, built to work together from day one. Start with what hurts most today, and add the rest as you grow."
         />
         <ul className="grid gap-px overflow-hidden rounded-card-lg border border-background/15 bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map(({ icon: Icon, title, body }, i) => (
+          {localizeAll(FEATURES, market).map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="bg-foreground">
               <Reveal delay={(i % 4) * 0.05} className="flex h-full flex-col gap-4 p-6 sm:p-7">
                 <span className="flex size-11 items-center justify-center rounded-full border border-background/20 text-brand-bright">
@@ -334,7 +336,7 @@ function JourneySection() {
 
 /* ── Process ──────────────────────────────────────────────────────────── */
 
-function ProcessSection() {
+function ProcessSection({ market }: { market: Market }) {
   return (
     <section aria-labelledby="services-process" className="border-t border-border">
       <div className={SECTION}>
@@ -345,7 +347,7 @@ function ProcessSection() {
           body="Four clear steps. You keep serving clients the whole time, and you always know what's happening next."
         />
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {PROCESS.map(({ icon: Icon, title, body, youGet }, i) => (
+          {localizeAll(PROCESS, market).map(({ icon: Icon, title, body, youGet }, i) => (
             <li key={title}>
               <Reveal
                 delay={i * 0.06}
@@ -382,26 +384,30 @@ function ProcessSection() {
   );
 }
 
-/** /for/service-businesses: the landing page for every business that sells its time and skill. */
-export function ServiceBusinessesPage() {
+/**
+ * The landing page for every business that sells its time and skill, in each
+ * market: /for/service-businesses (global) and /for/service-businesses/sri-lanka.
+ */
+export function ServiceBusinessesPage({ market }: { market: Market }) {
   return (
     <div className="bg-background text-foreground">
-      <ServicesHero />
-      <QuestionWallSection />
+      <ServicesHero market={market} />
+      <QuestionWallSection market={market} />
       <SilentQuestionsSection />
-      <TypesSection />
-      <ModelsSection />
-      <StorySection />
-      <FeaturesSection />
+      <TypesSection market={market} />
+      <ModelsSection market={market} />
+      <StorySection market={market} />
+      <FeaturesSection market={market} />
       <JourneySection />
       <AudienceStageSection
         id="service-businesses"
+        market={market}
         intro="Whatever service you offer, the right next step depends on where you are today. Pick the stage that sounds most like you."
       />
-      <ProcessSection />
+      <ProcessSection market={market} />
       <AudienceProofSection id="service-businesses" />
-      <AudienceFaqSection id="service-businesses" />
-      <AudienceEnquireSection id="service-businesses" />
+      <AudienceFaqSection id="service-businesses" market={market} />
+      <AudienceEnquireSection id="service-businesses" market={market} />
     </div>
   );
 }

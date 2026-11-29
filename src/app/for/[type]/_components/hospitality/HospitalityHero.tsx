@@ -2,10 +2,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/shared/(ServicePage)/Reveal";
 import { BTN_PRIMARY, BTN_SECONDARY, EYEBROW } from "@/components/shared/(AudiencePage)/styles";
-import { HERO_HIGHLIGHTS, TOURISM_TYPES } from "./data";
+import { MarketCrossLink } from "@/app/for/[type]/_components/MarketCrossLink";
 import { HeroShowcase } from "./HeroShowcase";
+import { HOSPITALITY_MARKETS, getTourismTypes, type HospitalityMarket } from "./markets";
 
-export function HospitalityHero() {
+export function HospitalityHero({ market }: { market: HospitalityMarket }) {
+  const { eyebrow, intro, highlights } = HOSPITALITY_MARKETS[market];
+  const types = getTourismTypes(market);
+
   return (
     <section aria-labelledby="audience-title" className="overflow-hidden">
       <div className="mx-auto w-full max-w-[100rem] px-[clamp(1.25rem,5vw,5rem)] pb-[clamp(3rem,6vw,5rem)] pt-32 lg:pt-40">
@@ -15,7 +19,7 @@ export function HospitalityHero() {
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
                 <span>Who we help</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-brand-text">Hospitality &amp; travel</span>
+                <span className="text-brand-text">{eyebrow}</span>
               </p>
               <h1
                 id="audience-title"
@@ -27,10 +31,7 @@ export function HospitalityHero() {
             </Reveal>
             <Reveal immediate delay={0.1}>
               <p className="mt-8 max-w-xl text-[clamp(1.1rem,1.8vw,1.45rem)] font-semibold leading-[1.3] tracking-[-0.02em] text-foreground/85">
-                Hotels, villas, guest houses, tour operators, safari jeeps, surf
-                schools and every business in between. We build the website,
-                get you found and bring in direct bookings, so you pay less
-                commission to booking sites.
+                {intro}
               </p>
             </Reveal>
             <Reveal immediate delay={0.2} className="mt-10 flex flex-wrap gap-3">
@@ -44,17 +45,17 @@ export function HospitalityHero() {
             </Reveal>
           </div>
 
-          <HeroShowcase />
+          <HeroShowcase market={market} />
         </div>
 
         {/* Highlights strip */}
         <Reveal immediate delay={0.35} className="mt-[clamp(3.5rem,7vw,6rem)]">
           <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card-lg border border-border bg-border md:grid-cols-5">
-            {HERO_HIGHLIGHTS.map(({ icon: Icon, label, note }, i) => (
+            {highlights.map(({ icon: Icon, label, note }, i) => (
               <li
                 key={label}
                 className={`flex items-center gap-3 bg-background p-4 sm:p-5 ${
-                  i === HERO_HIGHLIGHTS.length - 1 ? "col-span-2 md:col-span-1" : ""
+                  i === highlights.length - 1 ? "col-span-2 md:col-span-1" : ""
                 }`}
               >
                 <Icon aria-hidden="true" className="size-5 shrink-0 text-brand-text" />
@@ -70,7 +71,7 @@ export function HospitalityHero() {
         <Reveal immediate delay={0.4} className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
           <p className={EYEBROW}>Built for</p>
           <ul className="flex flex-wrap gap-2">
-            {TOURISM_TYPES.map((type) => (
+            {types.map((type) => (
               <li key={type.id}>
                 <Link
                   href={`?type=${type.id}#types`}
@@ -82,6 +83,8 @@ export function HospitalityHero() {
             ))}
           </ul>
         </Reveal>
+
+        <MarketCrossLink id="hospitality" market={market} />
       </div>
     </section>
   );

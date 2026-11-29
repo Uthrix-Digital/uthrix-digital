@@ -1,3 +1,5 @@
+import { SRI_LANKA_SEGMENT, localize, localizeAll, type Localized, type Market } from "@/config/markets";
+
 /**
  * "Who we help" content: three business types × three stages.
  *
@@ -5,6 +7,10 @@
  * Stage sets the offer (set up, fix, or scale). Every page, menu, form option
  * and WhatsApp message on the site reads from here, so the structure lives in
  * one place.
+ *
+ * Copy is written for the global page. Where Sri Lanka reads differently
+ * (/for/<type>/sri-lanka), the item carries an `lk` override; read it with
+ * `getAudience(id, market)`.
  */
 
 export type StageId = "starting" | "stuck" | "growing";
@@ -93,15 +99,16 @@ export interface AudienceDef {
   summary: string;
   /** The result this audience cares about, used in headings ("direct bookings"). */
   goal: string;
+  /** Global meta description. Each market's own is in the page's markets file. */
   metaDescription: string;
   headline: string;
   intro: string;
-  stages: Record<StageId, StagePlan>;
+  stages: Record<StageId, Localized<StagePlan>>;
   /** Extra pains for a sub-group that has its own concerns. */
-  extra?: { title: string; body: string; points: string[] };
+  extra?: Localized<{ title: string; body: string; points: string[] }>;
   /** What we show as proof for this type. Real case studies go here as they are won. */
   proof: { title: string; points: string[] };
-  faqs: { question: string; answer: string }[];
+  faqs: Localized<{ question: string; answer: string }>[];
 }
 
 export const AUDIENCES: Record<AudienceId, AudienceDef> = {
@@ -109,15 +116,15 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
     id: "hospitality",
     label: "Hospitality & travel",
     shortLabel: "Hospitality",
-    subTypes: ["Hotels", "Villas", "Guest houses", "Tour operators"],
+    subTypes: ["Independent hotels", "B&Bs", "Holiday lets", "Tour operators"],
     summary:
       "More direct bookings and enquiries, and less commission paid to booking sites.",
     goal: "direct bookings",
     metaDescription:
-      "Tourism websites, ads, SEO and automation for hotels, villas, guest houses, tour operators, safari and activity providers in Sri Lanka who want more direct bookings.",
+      "Direct-booking websites, SEO, ads and automation for independent hotels, B&Bs, holiday lets and vacation rentals, tour operators and activity providers in the UK, US, Australia and beyond.",
     headline: "More direct bookings. Less commission.",
     intro:
-      "Guests find you on Booking.com, and you pay for every one of them. We help hotels, villas, guest houses and tour operators get found directly, turn visits into enquiries, and keep guests coming back without paying the middleman each time.",
+      "Guests find you on Booking.com or Airbnb, and you pay for every one of them. We help independent hotels, B&Bs, holiday lets and tour operators get found directly, turn visits into enquiries, and keep guests coming back without paying the middleman each time.",
     stages: {
       starting: {
         pains: [
@@ -173,10 +180,17 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
       title: "For tour operators",
       body: "Tour operators have a few extra pains. Foreign travellers plan months ahead and need reasons to trust a company they've never met. Many operators also depend on foreign agents and want more direct clients.",
       points: [
-        "Trust signals up front: reviews, SLTDA registration, real photos of your guides and vehicles",
+        "Trust signals up front: reviews, licences and accreditation, real photos of your guides and vehicles",
         "Itinerary pages that rank for what travellers search before they book",
         "A direct enquiry path that reduces dependence on foreign agents",
       ],
+      lk: {
+        points: [
+          "Trust signals up front: reviews, SLTDA registration, real photos of your guides and vehicles",
+          "Itinerary pages that rank for what travellers search before they book",
+          "A direct enquiry path that reduces dependence on foreign agents",
+        ],
+      },
     },
     proof: {
       title: "What you'll see from us",
@@ -241,7 +255,7 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
       "More orders from the people you already reach, and fewer lost in the chat.",
     goal: "orders",
     metaDescription:
-      "Brand, content, Meta Ads and order systems for online stores, Facebook and Instagram sellers, shops and showrooms in Sri Lanka.",
+      "Online stores, product content, Meta and Google Ads and order systems for ecommerce brands, Instagram and TikTok sellers, marketplace sellers, shops and showrooms in the UK, US, Australia and beyond.",
     headline: "More orders. Fewer \"price?\" comments.",
     intro:
       "You sell something people want, but orders get lost between comments, inboxes and spreadsheets. We help online stores, social sellers, shops and showrooms turn attention into orders, and orders into customers who come back.",
@@ -264,7 +278,7 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
       stuck: {
         pains: [
           "\"I boost posts but sales don't follow.\"",
-          "\"Cash-on-delivery orders get returned or cancelled.\"",
+          "\"Too many orders get returned, refunded or abandoned at checkout.\"",
           "\"I don't know which ads actually sell.\"",
         ],
         whatWeDo: [
@@ -275,6 +289,13 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
         measure: ["Orders", "Cost per order", "Return rate"],
         pathMask: 4 | 8 | 16,
         pack: "Growth Accelerator",
+        lk: {
+          pains: [
+            "\"I boost posts but sales don't follow.\"",
+            "\"Cash-on-delivery orders get returned or cancelled.\"",
+            "\"I don't know which ads actually sell.\"",
+          ],
+        },
       },
       growing: {
         pains: [
@@ -316,14 +337,20 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
           "Not necessarily on day one. A simple catalogue that shows products, prices and how to order often does more than a full store, and it's yours, not Facebook's. We start with what fits your stage.",
       },
       {
-        question: "Can you help with cash-on-delivery returns?",
+        question: "Can you help cut returns and refunds?",
         answer:
-          "Yes. Most returns trace back to unclear offers, missing confirmation and weak follow-up. We tighten the offer page and add an order confirmation step, which usually brings returns down.",
+          "Yes. Most returns trace back to unclear product pages, wrong sizes and weak follow-up. We tighten the product pages, add clear size and delivery information, and send order and tracking updates, which usually brings returns down.",
+        lk: {
+          question: "Can you help with cash-on-delivery returns?",
+          answer:
+            "Yes. Most returns trace back to unclear offers, missing confirmation and weak follow-up. We tighten the offer page and add an order confirmation step, which usually brings returns down.",
+        },
       },
       {
-        question: "I sell on Daraz or another marketplace. Can you still help?",
+        question: "I sell on Amazon, Etsy or another marketplace. Can you still help?",
         answer:
           "Yes. We don't ask you to leave the marketplace. We build your own store and customer list alongside it, so repeat buyers can order from you directly, without paying a fee every time.",
+        lk: { question: "I sell on Daraz or another marketplace. Can you still help?" },
       },
       {
         question: "I already have a Shopify or WooCommerce store. Do I need a new one?",
@@ -343,7 +370,11 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
       {
         question: "How soon will I see more orders?",
         answer:
-          "Quick wins like auto-replies, an order link and COD confirmation often show within the first few weeks. Ads, content and SEO build over two to three months. You get a monthly report so you can see exactly what's changing.",
+          "Quick wins like auto-replies, an order link and abandoned-cart messages often show within the first few weeks. Ads, content and SEO build over two to three months. You get a monthly report so you can see exactly what's changing.",
+        lk: {
+          answer:
+            "Quick wins like auto-replies, an order link and COD confirmation often show within the first few weeks. Ads, content and SEO build over two to three months. You get a monthly report so you can see exactly what's changing.",
+        },
       },
       {
         question: "Will I need to change how I take orders?",
@@ -369,7 +400,7 @@ export const AUDIENCES: Record<AudienceId, AudienceDef> = {
       "More qualified enquiries, and a system that follows up on every one.",
     goal: "qualified enquiries",
     metaDescription:
-      "Websites, Google Ads, local SEO, online booking, reminders and follow-up for service businesses in Sri Lanka: clinics, salons, tutors, lawyers, consultants, real estate, trades, photographers and more.",
+      "Websites, Google Ads, local SEO, online booking, reminders and follow-up for service businesses in the UK, US, Australia and beyond: clinics, salons, tutors, lawyers, consultants, real estate, trades, photographers and more.",
     headline: "More qualified enquiries. Fewer no-shows.",
     intro:
       "Your work speaks for itself, but customers can't see it before they call. We help real estate agents, clinics, salons, education providers and consultants look credible, attract the right enquiries, and follow up before they go cold.",
@@ -488,8 +519,30 @@ export function isStageId(value: string | null | undefined): value is StageId {
   return !!value && value in STAGES;
 }
 
-export function audienceHref(id: AudienceId, stage?: StageId): string {
-  return stage ? `/for/${id}?stage=${stage}#stage` : `/for/${id}`;
+export function audienceHref(id: AudienceId, stage?: StageId, market: Market = "global"): string {
+  const path = market === "sri-lanka" ? `/for/${id}/${SRI_LANKA_SEGMENT}` : `/for/${id}`;
+  return stage ? `${path}?stage=${stage}#stage` : path;
+}
+
+/** hreflang alternates for a type's pages: regional versions, not duplicates. */
+export function audienceLanguages(id: AudienceId): Record<string, string> {
+  return {
+    "en-LK": audienceHref(id, undefined, "sri-lanka"),
+    "x-default": audienceHref(id),
+  };
+}
+
+/** A business type as it reads in `market`, with its `lk` wording applied. */
+export function getAudience(id: AudienceId, market: Market = "global") {
+  const audience = AUDIENCES[id];
+  return {
+    ...audience,
+    stages: Object.fromEntries(
+      STAGE_ORDER.map((stageId) => [stageId, localize(audience.stages[stageId], market)]),
+    ) as Record<StageId, StagePlan>,
+    extra: audience.extra && localize(audience.extra, market),
+    faqs: localizeAll(audience.faqs, market),
+  };
 }
 
 export function stageHref(id: StageId): string {

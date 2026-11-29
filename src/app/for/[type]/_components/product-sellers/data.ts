@@ -1,9 +1,11 @@
 /**
- * Content for the product sellers landing page (/for/product-sellers).
+ * Content for the product sellers pages (/for/product-sellers and
+ * /for/product-sellers/sri-lanka).
  *
  * Two ways in: what you sell (category) and how you sell it (channel).
- * The shared parts of the page (stages, proof, FAQ) still come from
- * `@/config/audiences`.
+ * Copy is written globally; `lk` holds the Sri Lanka wording where it
+ * differs (see `@/config/markets`). Page-level copy per market is in
+ * `./markets`. Stages, proof and FAQ come from `@/config/audiences`.
  */
 import {
   Baby,
@@ -39,36 +41,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-
-/* ── Hero ─────────────────────────────────────────────────────────────── */
-
-export const HERO_HIGHLIGHTS: { icon: LucideIcon; label: string; note: string }[] = [
-  { icon: ShoppingBag, label: "Store or catalogue", note: "Buy without asking \"price?\"" },
-  { icon: MessageCircle, label: "WhatsApp & DM orders", note: "Replies in seconds, 24/7" },
-  { icon: PackageCheck, label: "COD confirmation", note: "Fewer returned parcels" },
-  { icon: BarChart3, label: "Ads that track sales", note: "Know which post sold" },
-  { icon: LayoutDashboard, label: "One order inbox", note: "No more spreadsheets" },
-];
-
-/** The comments every seller knows. Shown as a moving wall under the hero. */
-export const COMMENTS: string[] = [
-  "price?",
-  "pm",
-  "Inbox plz 🙏",
-  "COD available?",
-  "Size chart?",
-  "Delivery to Jaffna?",
-  "Still available?",
-  "Other colours?",
-  "Last price?",
-  "How to order?",
-  "Is this original?",
-  "Wholesale price?",
-  "Can I get it by Friday?",
-  "Sent you a message",
-  "Is there a warranty?",
-  "Where is your shop?",
-];
+import type { Localized } from "@/config/markets";
 
 /* ── What you sell ────────────────────────────────────────────────────── */
 
@@ -110,14 +83,14 @@ export const CATEGORY_PHOTO_CREDITS: Record<string, string> = {
   "pets-garden": "T-0EW-SEbsE",
 };
 
-export const SELLER_CATEGORIES: SellerCategory[] = [
+export const SELLER_CATEGORIES: Localized<SellerCategory>[] = [
   {
     id: "fashion",
     image: "/assets/Images/product-sellers/types/fashion.jpg",
     label: "Fashion & clothing",
     icon: Shirt,
     tint: "#e0456b",
-    examples: "Clothing brands, boutiques, sarees, kidswear",
+    examples: "Clothing brands, boutiques, streetwear, kidswear",
     goal: "Sell out each new drop, with fewer \"size?\" messages and fewer returns.",
     headache: "\"Every new collection means 300 messages asking the same five questions.\"",
     buyersNeed: [
@@ -132,6 +105,7 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
       "Meta Ads that retarget people who viewed but didn't buy",
     ],
     measure: ["Sell-through per drop", "Exchange rate"],
+    lk: { examples: "Clothing brands, boutiques, sarees, kidswear" },
   },
   {
     id: "beauty",
@@ -163,7 +137,7 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
     tint: "#2f7ee8",
     examples: "Phones, accessories, computers, appliances",
     goal: "Compete on trust and service, not just on the lowest price in the group.",
-    headache: "\"Customers compare me with ten other pages and buy wherever is Rs. 200 cheaper.\"",
+    headache: "\"Customers compare me with ten other sites and buy wherever is a few dollars cheaper.\"",
     buyersNeed: [
       "Exact specs, model numbers and what's in the box",
       "Warranty terms and who honours them",
@@ -176,6 +150,7 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
       "Bundle and accessory offers at checkout",
     ],
     measure: ["Orders from search", "Accessory attach rate"],
+    lk: { headache: "\"Customers compare me with ten other pages and buy wherever is Rs. 200 cheaper.\"" },
   },
   {
     id: "furniture",
@@ -195,9 +170,17 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
       "Room-by-room catalogues with dimensions and finishes",
       "A quote request for custom sizes and colours",
       "Google Maps and local search to bring people to the showroom",
-      "Instalment and payment-plan messaging that eases the price",
+      "Finance and buy-now-pay-later messaging that eases the price",
     ],
     measure: ["Quote requests", "Showroom visits"],
+    lk: {
+      weBuild: [
+        "Room-by-room catalogues with dimensions and finishes",
+        "A quote request for custom sizes and colours",
+        "Google Maps and local search to bring people to the showroom",
+        "Instalment and payment-plan messaging that eases the price",
+      ],
+    },
   },
   {
     id: "food",
@@ -211,15 +194,29 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
     buyersNeed: [
       "Photos and a menu with clear prices and sizes",
       "Which dates are still open, and how far ahead to order",
-      "Delivery areas, pick-up times and how to pay the advance",
+      "Delivery areas, collection times and how to pay the deposit",
     ],
     weBuild: [
       "An order form with date, size, flavour and message on the cake",
-      "Advance payment so orders are confirmed, not \"maybe\"",
-      "A WhatsApp catalogue that matches your menu",
-      "Seasonal campaigns for Avurudu, Christmas and Valentine's",
+      "Deposits so orders are confirmed, not \"maybe\"",
+      "An Instagram and Facebook shop that matches your menu",
+      "Seasonal campaigns for Christmas, Mother's Day and Valentine's",
     ],
-    measure: ["Pre-booked orders", "Advance-paid share"],
+    measure: ["Pre-booked orders", "Deposit-paid share"],
+    lk: {
+      buyersNeed: [
+        "Photos and a menu with clear prices and sizes",
+        "Which dates are still open, and how far ahead to order",
+        "Delivery areas, pick-up times and how to pay the advance",
+      ],
+      weBuild: [
+        "An order form with date, size, flavour and message on the cake",
+        "Advance payment so orders are confirmed, not \"maybe\"",
+        "A WhatsApp catalogue that matches your menu",
+        "Seasonal campaigns for Avurudu, Christmas and Valentine's",
+      ],
+      measure: ["Pre-booked orders", "Advance-paid share"],
+    },
   },
   {
     id: "groceries",
@@ -227,9 +224,9 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
     label: "Groceries & daily essentials",
     icon: ShoppingBasket,
     tint: "#3a9b5c",
-    examples: "Mini-marts, organic produce, home delivery",
+    examples: "Farm shops, organic produce, local delivery",
     goal: "Become the shop people reorder from every week without thinking.",
-    headache: "\"Customers send me their list by voice note and I type it all out.\"",
+    headache: "\"Customers phone or text me their list and I type it all out.\"",
     buyersNeed: [
       "Today's prices and what's in stock",
       "Delivery slots and areas you cover",
@@ -239,9 +236,19 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
       "A simple grocery store with categories and quick search",
       "One-tap \"order again\" from past baskets",
       "Delivery slot booking by area",
-      "Weekly offers sent on WhatsApp to regular buyers",
+      "Weekly offers sent by email and text to regular buyers",
     ],
     measure: ["Weekly repeat orders", "Basket size"],
+    lk: {
+      examples: "Mini-marts, organic produce, home delivery",
+      headache: "\"Customers send me their list by voice note and I type it all out.\"",
+      weBuild: [
+        "A simple grocery store with categories and quick search",
+        "One-tap \"order again\" from past baskets",
+        "Delivery slot booking by area",
+        "Weekly offers sent on WhatsApp to regular buyers",
+      ],
+    },
   },
   {
     id: "handmade",
@@ -249,8 +256,8 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
     label: "Handmade & crafts",
     icon: Scissors,
     tint: "#d1553f",
-    examples: "Batik, candles, gifts, art, handloom",
-    goal: "Get paid what handmade is worth, locally and from overseas.",
+    examples: "Candles, ceramics, gifts, art, textiles",
+    goal: "Get paid what handmade is worth, at home and from overseas.",
     headache: "\"People say it's beautiful, then ask why it costs more than a shop.\"",
     buyersNeed: [
       "The story: who made it, how and how long it takes",
@@ -264,6 +271,10 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
       "Content for Instagram and Pinterest, where gifts are found",
     ],
     measure: ["Average order value", "Overseas orders"],
+    lk: {
+      examples: "Batik, candles, gifts, art, handloom",
+      goal: "Get paid what handmade is worth, locally and from overseas.",
+    },
   },
   {
     id: "jewellery",
@@ -273,7 +284,7 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
     tint: "#b08a1e",
     examples: "Gold, gems, silver, bags, watches",
     goal: "Make high-value pieces feel safe to buy, online or at the counter.",
-    headache: "\"Nobody sends Rs. 150,000 to a page they found yesterday.\"",
+    headache: "\"Nobody spends four figures with a store they found yesterday.\"",
     buyersNeed: [
       "Certificates, weight, purity and hallmarks",
       "Close-up video that shows the real shine",
@@ -283,9 +294,18 @@ export const SELLER_CATEGORIES: SellerCategory[] = [
       "Product pages with certificates, video and live gold-rate pricing",
       "Appointment booking for private viewing",
       "Trust pages: your shop, your story, your guarantees",
-      "Ads around engagements, weddings and festivals",
+      "Ads around engagements, weddings and gifting seasons",
     ],
     measure: ["Viewing appointments", "Enquiry-to-sale rate"],
+    lk: {
+      headache: "\"Nobody sends Rs. 150,000 to a page they found yesterday.\"",
+      weBuild: [
+        "Product pages with certificates, video and live gold-rate pricing",
+        "Appointment booking for private viewing",
+        "Trust pages: your shop, your story, your guarantees",
+        "Ads around engagements, weddings and festivals",
+      ],
+    },
   },
   {
     id: "kids",
@@ -393,7 +413,7 @@ export interface SalesChannel {
   metric: string;
 }
 
-export const SALES_CHANNELS: SalesChannel[] = [
+export const SALES_CHANNELS: Localized<SalesChannel>[] = [
   {
     id: "social",
     label: "Social sellers",
@@ -415,10 +435,17 @@ export const SALES_CHANNELS: SalesChannel[] = [
     quote: "\"People add to cart, then leave. I don't know why.\"",
     fix: [
       "A faster, clearer store that works well on phones",
-      "Abandoned-cart messages by WhatsApp, SMS and email",
-      "Checkout with COD, card, bank transfer and pay-later options",
+      "Abandoned-cart messages by email and SMS",
+      "Checkout with card, Apple Pay, Google Pay, PayPal and buy-now-pay-later",
     ],
     metric: "Store conversion rate",
+    lk: {
+      fix: [
+        "A faster, clearer store that works well on phones",
+        "Abandoned-cart messages by WhatsApp, SMS and email",
+        "Checkout with COD, card, bank transfer and pay-later options",
+      ],
+    },
   },
   {
     id: "showroom",
@@ -437,7 +464,7 @@ export const SALES_CHANNELS: SalesChannel[] = [
     id: "marketplace",
     label: "Marketplace sellers",
     icon: Tag,
-    who: "You sell on Daraz, Kapruka or other marketplaces, and pay fees on every order.",
+    who: "You sell on Amazon, Etsy, eBay or other marketplaces, and pay fees on every order.",
     quote: "\"The marketplace owns my customers. I can't even message them again.\"",
     fix: [
       "Your own store alongside the marketplace, not instead of it",
@@ -445,19 +472,21 @@ export const SALES_CHANNELS: SalesChannel[] = [
       "A customer list you own, for reorders without fees",
     ],
     metric: "Share of orders you own",
+    lk: { who: "You sell on Daraz, Kapruka or other marketplaces, and pay fees on every order." },
   },
   {
     id: "wholesale",
     label: "Wholesalers & distributors",
     icon: Warehouse,
     who: "You sell to shops, resellers or businesses, often in bulk.",
-    quote: "\"Orders arrive by phone, WhatsApp and paper. Mistakes are expensive.\"",
+    quote: "\"Orders arrive by phone, email and paper. Mistakes are expensive.\"",
     fix: [
       "A trade ordering portal with each customer's own prices",
       "Reorder in two taps from past orders",
       "Credit limits, invoices and order status in one place",
     ],
     metric: "Orders placed without a call",
+    lk: { quote: "\"Orders arrive by phone, WhatsApp and paper. Mistakes are expensive.\"" },
   },
   {
     id: "brands",
@@ -482,11 +511,12 @@ export interface DayMoment {
   with: string;
 }
 
-export const DAY_IN_THE_LIFE: DayMoment[] = [
+export const DAY_IN_THE_LIFE: Localized<DayMoment>[] = [
   {
     time: "08:00",
-    without: "63 unread messages across Messenger, Instagram and WhatsApp. You start replying before breakfast.",
+    without: "63 unread messages across Instagram, Messenger, TikTok and email. You start replying before breakfast.",
     with: "Overnight orders are already in your dashboard, confirmed and ready to pack.",
+    lk: { without: "63 unread messages across Messenger, Instagram and WhatsApp. You start replying before breakfast." },
   },
   {
     time: "11:00",
@@ -495,13 +525,21 @@ export const DAY_IN_THE_LIFE: DayMoment[] = [
   },
   {
     time: "14:00",
-    without: "Copying names, phone numbers and addresses into Excel for the courier.",
-    with: "Courier details come straight from the order list. Customers get a tracking update automatically.",
+    without: "Copying names and addresses into a spreadsheet to print shipping labels.",
+    with: "Shipping labels come straight from the order list. Customers get a tracking update automatically.",
+    lk: {
+      without: "Copying names, phone numbers and addresses into Excel for the courier.",
+      with: "Courier details come straight from the order list. Customers get a tracking update automatically.",
+    },
   },
   {
     time: "18:00",
-    without: "Two cash-on-delivery parcels come back: \"I never ordered this.\"",
-    with: "Every COD order was confirmed by WhatsApp before it left, so fewer parcels come back.",
+    without: "Three customers email: \"Where's my order?\" You dig through the courier's site to find out.",
+    with: "Every customer got tracking updates automatically, so nobody had to ask.",
+    lk: {
+      without: "Two cash-on-delivery parcels come back: \"I never ordered this.\"",
+      with: "Every COD order was confirmed by WhatsApp before it left, so fewer parcels come back.",
+    },
   },
   {
     time: "22:00",
@@ -512,7 +550,7 @@ export const DAY_IN_THE_LIFE: DayMoment[] = [
 
 /* ── Features ─────────────────────────────────────────────────────────── */
 
-export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
+export const FEATURES: Localized<{ icon: LucideIcon; title: string; body: string }>[] = [
   {
     icon: ShoppingBag,
     title: "Store or catalogue",
@@ -521,17 +559,23 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: CreditCard,
     title: "Pay your way",
-    body: "Cash on delivery, card, bank transfer and pay-later options, all in one checkout.",
+    body: "Card, Apple Pay, Google Pay, PayPal and buy-now-pay-later, all in one checkout.",
+    lk: { body: "Cash on delivery, card, bank transfer and pay-later options, all in one checkout." },
   },
   {
     icon: MessageCircle,
-    title: "WhatsApp ordering",
-    body: "Customers order on WhatsApp, and the order lands in your system, not just your chat.",
+    title: "Chat ordering",
+    body: "Customers order in Instagram, Messenger or WhatsApp chats, and the order lands in your system, not just your inbox.",
+    lk: {
+      title: "WhatsApp ordering",
+      body: "Customers order on WhatsApp, and the order lands in your system, not just your chat.",
+    },
   },
   {
     icon: MessagesSquare,
     title: "Comment & DM replies",
-    body: "Instant answers to \"price?\" and \"pm\" on Facebook and Instagram, with the order link.",
+    body: "Instant answers to \"price?\" and \"DM me\" on Instagram, Facebook and TikTok, with the order link.",
+    lk: { body: "Instant answers to \"price?\" and \"pm\" on Facebook and Instagram, with the order link." },
   },
   {
     icon: LayoutDashboard,
@@ -541,7 +585,8 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Truck,
     title: "Delivery updates",
-    body: "Courier details, tracking and delivery messages sent without you typing them.",
+    body: "Shipping labels, tracking and delivery messages sent without you typing them.",
+    lk: { body: "Courier details, tracking and delivery messages sent without you typing them." },
   },
   {
     icon: Boxes,
@@ -627,7 +672,7 @@ export const BUYER_JOURNEY: JourneyStep[] = [
 
 /* ── Process ──────────────────────────────────────────────────────────── */
 
-export const PROCESS: { icon: LucideIcon; title: string; body: string; youGet: string }[] = [
+export const PROCESS: Localized<{ icon: LucideIcon; title: string; body: string; youGet: string }>[] = [
   {
     icon: ClipboardList,
     title: "Map how you sell today",
@@ -643,7 +688,8 @@ export const PROCESS: { icon: LucideIcon; title: string; body: string; youGet: s
   {
     icon: PackageCheck,
     title: "Connect the order flow",
-    body: "We connect WhatsApp, social inboxes, payments, delivery and tracking into one system.",
+    body: "We connect social inboxes, payments, shipping and tracking into one system.",
+    lk: { body: "We connect WhatsApp, social inboxes, payments, delivery and tracking into one system." },
     youGet: "Every order in one place, from day one",
   },
   {

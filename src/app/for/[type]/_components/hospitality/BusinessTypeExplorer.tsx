@@ -15,17 +15,17 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { siteConfig } from "@/config/siteConfig";
-import { TOURISM_TYPES } from "./data";
-
-const isTypeId = (value: string | null) =>
-  !!value && TOURISM_TYPES.some((t) => t.id === value);
+import { getTourismTypes, type HospitalityMarket } from "./markets";
 
 /**
  * "Which kind of tourism business are you?" Pick a type and see what your
  * guests need, what we build and what we measure. Each type has its own link
  * (`?type=safari#types`) so an ad can point straight at it.
  */
-export function BusinessTypeExplorer() {
+export function BusinessTypeExplorer({ market }: { market: HospitalityMarket }) {
+  const TOURISM_TYPES = getTourismTypes(market);
+  const isTypeId = (value: string | null) =>
+    !!value && TOURISM_TYPES.some((t) => t.id === value);
   const searchParams = useSearchParams();
   const fromUrl = searchParams.get("type");
   const [activeId, setActiveId] = useState(

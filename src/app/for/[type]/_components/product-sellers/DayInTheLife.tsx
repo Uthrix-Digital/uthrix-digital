@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BellRing, Check, X } from "lucide-react";
+import { localizeAll, type Market } from "@/config/markets";
 import { DAY_IN_THE_LIFE } from "./data";
 
 type Mode = "without" | "with";
@@ -12,7 +13,8 @@ const MODES: { id: Mode; label: string; note: string }[] = [
 ];
 
 /** A seller's day, before and after. A two-option toggle swaps every moment. */
-export function DayInTheLife() {
+export function DayInTheLife({ market }: { market: Market }) {
+  const moments = localizeAll(DAY_IN_THE_LIFE, market);
   const [mode, setMode] = useState<Mode>("without");
   const isWith = mode === "with";
 
@@ -96,7 +98,7 @@ export function DayInTheLife() {
             isWith ? "bg-brand-bright" : "bg-border"
           }`}
         />
-        {DAY_IN_THE_LIFE.map((moment, i) => (
+        {moments.map((moment, i) => (
           <li key={moment.time} className="relative grid grid-cols-[4.75rem_minmax(0,1fr)] items-start gap-3">
             <span className="relative z-10 mt-3 flex justify-center">
               <span

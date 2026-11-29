@@ -6,17 +6,18 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import { ArrowRight, ArrowUpRight, Check, Quote } from "lucide-react";
 import { EYEBROW } from "@/components/shared/(AudiencePage)/styles";
 import { siteConfig } from "@/config/siteConfig";
-import { SELLER_CATEGORIES } from "./data";
-
-const isCategoryId = (value: string | null) =>
-  !!value && SELLER_CATEGORIES.some((c) => c.id === value);
+import { localizeAll, type Market } from "@/config/markets";
+import { SELLER_CATEGORIES as CATEGORY_DEFS } from "./data";
 
 /**
  * "What do you sell?" Pick a category and see what buyers need, what we
  * build and what we measure. Each category has its own link
  * (`?category=fashion#categories`) so an ad can point straight at it.
  */
-export function CategoryExplorer() {
+export function CategoryExplorer({ market }: { market: Market }) {
+  const SELLER_CATEGORIES = localizeAll(CATEGORY_DEFS, market);
+  const isCategoryId = (value: string | null) =>
+    !!value && SELLER_CATEGORIES.some((c) => c.id === value);
   const searchParams = useSearchParams();
   const fromUrl = searchParams.get("category");
   const [activeId, setActiveId] = useState(

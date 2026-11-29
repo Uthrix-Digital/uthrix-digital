@@ -3,10 +3,15 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/shared/(ServicePage)/Reveal";
 import { BTN_PRIMARY, BTN_SECONDARY, EYEBROW } from "@/components/shared/(AudiencePage)/styles";
 import { HERO_HIGHLIGHTS, SECTORS } from "./data";
+import { MarketCrossLink } from "@/app/for/[type]/_components/MarketCrossLink";
+import type { Market } from "@/config/markets";
 import { HeroTicker } from "./HeroTicker";
+import { SERVICES_MARKETS } from "./markets";
 import { ServiceShowcase } from "./ServiceShowcase";
 
-export function ServicesHero() {
+export function ServicesHero({ market }: { market: Market }) {
+  const { eyebrow, ticker } = SERVICES_MARKETS[market];
+
   return (
     <section aria-labelledby="audience-title" className="overflow-hidden">
       <div className="mx-auto w-full max-w-[100rem] px-[clamp(1.25rem,5vw,5rem)] pb-[clamp(3rem,6vw,5rem)] pt-32 lg:pt-40">
@@ -16,7 +21,7 @@ export function ServicesHero() {
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
                 <span>Who we help</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-brand-text">Service businesses</span>
+                <span className="text-brand-text">{eyebrow}</span>
               </p>
               <h1
                 id="audience-title"
@@ -26,7 +31,7 @@ export function ServicesHero() {
               </h1>
             </Reveal>
             <Reveal immediate delay={0.08} className="mt-6">
-              <HeroTicker />
+              <HeroTicker words={ticker} />
             </Reveal>
             <Reveal immediate delay={0.14}>
               <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.6vw,1.3rem)] font-medium leading-[1.4] tracking-[-0.01em] text-foreground/80">
@@ -48,7 +53,7 @@ export function ServicesHero() {
             </Reveal>
           </div>
 
-          <ServiceShowcase />
+          <ServiceShowcase market={market} />
         </div>
 
         {/* Highlights strip */}
@@ -87,6 +92,8 @@ export function ServicesHero() {
             ))}
           </ul>
         </Reveal>
+
+        <MarketCrossLink id="service-businesses" market={market} />
       </div>
     </section>
   );
