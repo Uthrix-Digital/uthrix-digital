@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { OrbitDots } from "./OrbitDots";
+import { siteConfig } from "@/config/siteConfig";
 
 export function ConnectsDots() {
   return (
@@ -33,7 +34,7 @@ export function ConnectsDots() {
           </p>
 
           <Link
-            href="mailto:contact@acme.com"
+            href={`mailto:${siteConfig.email}`}
             className="group mt-[clamp(2rem,5vw,4rem)] flex w-fit items-center gap-10 border-b border-brand-surface-foreground/60 pb-4 text-base font-semibold transition-colors hover:border-brand-surface-foreground sm:text-lg"
           >
             Let&apos;s talk about your company
