@@ -16,7 +16,7 @@ export function CookieBanner() {
           style={{ animationDuration: "0.25s" }}
           className="fade-up fixed inset-x-4 bottom-4 z-60 rounded-2xl border border-border bg-background p-6 text-foreground shadow-2xl sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md"
         >
-          <h2 className="text-lg font-medium leading-6">We use cookies</h2>
+          <h1 className="text-lg font-medium leading-6">We use cookies</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             With your permission, we use analytics and advertising cookies from
             Google and Meta to see how the site is used, measure our ads and
