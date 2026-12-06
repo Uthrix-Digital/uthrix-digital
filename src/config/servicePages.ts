@@ -274,19 +274,44 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
     ],
     faqs: [
       {
-        question: "Do I need a brand identity first?",
+        question: "How much does a small business website cost?",
         answer:
-          "It helps, because the brand sets the look every page uses. If you do not have one yet, we can build a light version alongside the site.",
+          "The cost of a small business website depends on the number of pages, custom design, content needs and features such as booking or payments. Once we understand your goals, we provide a tailored website design and development quote before work begins, with no one-size-fits-all price.",
+      },
+      {
+        question: "How long does it take to build a website?",
+        answer:
+          "The website development timeline depends on the scope, page count, content readiness and any integrations. After planning, we agree on milestones and a schedule, then keep you updated through design, development, review and launch.",
       },
       {
         question: "Will I be able to edit the site myself?",
         answer:
-          "Yes. We set up simple editing for the content you change often and show you how to use it.",
+          "Yes. We set up simple editing for the content you change often and provide a training session, so you can make routine updates yourself. We agree which sections will be editable during planning.",
       },
       {
         question: "Do you handle domain and hosting?",
         answer:
-          "We can set them up for you in your name, so you always own your site and domain.",
+          "Yes. We can help set up your domain and web hosting in your business's name, so you retain ownership. We explain the hosting and renewal arrangements before launch.",
+      },
+      {
+        question: "Will my website be fast and mobile-friendly?",
+        answer:
+          "We design mobile-first, responsive websites and test key pages on phones and desktop screens. We also build with performance in mind; actual load speed can depend on factors such as hosting, media files and third-party tools.",
+      },
+      {
+        question: "Is SEO included?",
+        answer:
+          "Every website includes SEO-ready foundations, such as a clear page structure and search-ready setup, plus analytics and conversion tracking. Ongoing SEO work—like continuing content, keyword and authority-building campaigns—can be scoped separately to help your business grow in search over time.",
+      },
+      {
+        question: "Can you add online booking or payments?",
+        answer:
+          "Yes. We can scope online booking, payment or deposit features around your business and preferred provider. We confirm feasibility, provider fees and the integration scope before quoting; for some businesses, a simpler enquiry or WhatsApp flow may work better.",
+      },
+      {
+        question: "Do you work with businesses outside Sri Lanka?",
+        answer:
+          "Yes. We work with businesses in Sri Lanka and international markets, including the UK, US, Australia and beyond. We tailor each website to the business's audience, market and goals.",
       },
     ],
   },
