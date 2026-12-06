@@ -222,24 +222,24 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
     ],
     deliverables: [
       {
-        title: "Structure & copy",
+        title: "Website planning & copywriting",
         description:
-          "Page plan and clear copy built around the questions your customers ask.",
+          "We decide which pages your small business website needs and what each one should get visitors to do, like call, book or message you. Then we write clear, simple text that answers the questions your customers ask before they buy.",
       },
       {
-        title: "Design",
+        title: "Website design that works on phones",
         description:
-          "Responsive layouts built on your brand identity, tested on phones first.",
+          "Most people will view your site on a mobile, so we design for phones first, then tablets and computers. The look follows your brand, and you review the key pages before anything is built, so there are no surprises.",
       },
       {
-        title: "Development",
+        title: "Fast, secure website development",
         description:
-          "Fast, accessible and secure build with enquiry forms and WhatsApp built in.",
+          "We build your site so pages open quickly, stay safe and are easy for everyone to use. Contact forms and a WhatsApp button are included, so customers can reach you in one tap and enquiries come straight to you.",
       },
       {
-        title: "Tracking & launch",
+        title: "Tracking, SEO basics & launch",
         description:
-          "Analytics, search-ready basics and a training session so you can make updates.",
+          "Before going live we set up website analytics so you can see how many people visit and what they do. We also add the search-ready basics that help Google find your site, then show you how to make simple updates yourself.",
       },
     ],
     process: [
@@ -270,7 +270,7 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
       "A responsive design in your brand's look, with every key page reviewed on mobile and desktop before we build",
       "A fast, secure build with accessibility checked [state what you actually test against]",
       "Analytics and conversion tracking set up before launch",
-      "A training session so you can [edit text and pages yourself using (CMS or editing method)]"
+      "A training session so you can [edit text and pages yourself using (CMS or editing method)]",
     ],
     faqs: [
       {
