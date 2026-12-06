@@ -265,10 +265,12 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
       },
     ],
     outcomes: [
-      "A site you are proud to share.",
-      "More enquiries from the same number of visitors.",
-      "A landing place ready for social, ads and search traffic.",
-      "Clear data on what visitors do and where they drop off.",
+      "A clear page plan: which pages you need, in what order, and what each one asks the visitor to do",
+      "Copy written around your customers' questions, not generic filler",
+      "A responsive design in your brand's look, with every key page reviewed on mobile and desktop before we build",
+      "A fast, secure build with accessibility checked [state what you actually test against]",
+      "Analytics and conversion tracking set up before launch",
+      "A training session so you can [edit text and pages yourself using (CMS or editing method)]"
     ],
     faqs: [
       {

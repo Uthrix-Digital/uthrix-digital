@@ -241,13 +241,13 @@ export function ServicePage({ id }: { id: ServiceId }) {
               The result
             </p>
             <h2 id="service-outcomes" className={`${SECTION_TITLE} mt-4 max-w-[12ch]`}>
-              What changes for you
+              what you can expect
             </h2>
           </Reveal>
           <ul className="grid gap-0">
-            {content.outcomes.map((outcome, i) => (
+            {content.outcomes.map((outcome, index) => (
               <li key={outcome} className="border-b border-background/15 last:border-b-0">
-                <Reveal delay={i * 0.05} className="flex items-start gap-5 py-5 sm:py-6">
+                <Reveal delay={index * 0.05} className="flex items-start gap-5 py-5 sm:py-6">
                   <span
                     aria-hidden="true"
                     className="mt-2.5 size-2.5 shrink-0 rounded-full bg-brand-bright"
