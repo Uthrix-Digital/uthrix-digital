@@ -244,24 +244,24 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
     ],
     process: [
       {
-        title: "Plan",
+        title: "Plan your website",
         description:
-          "We agree the goal of the site, the pages it needs and the action visitors should take.",
+          "We start with a short conversation about your business, your customers and what you want the site to achieve, such as more calls, bookings or orders. Then we agree which pages you need and the one action each page should lead visitors to take.",
       },
       {
-        title: "Design",
+        title: "Design the look",
         description:
-          "You review designs for key pages on mobile and desktop before anything is built.",
+          "We design the key pages of your small business website for phones, tablets and computers. You review and give feedback on them first, so you see exactly how your site will look before we build anything.",
       },
       {
-        title: "Build",
+        title: "Build and test",
         description:
-          "We develop, add content and test speed, forms and accessibility.",
+          "We turn the approved designs into a working website and add your text and images. Before launch we test that pages load quickly, contact forms and the WhatsApp button work, and the site is easy to use for everyone.",
       },
       {
-        title: "Launch & support",
+        title: "Launch and support",
         description:
-          "We go live, check everything works and stay available for fixes and changes.",
+          "We put your website live, double-check everything works and set up tracking so you can see your visitors and enquiries. After launch we stay available to fix issues and make changes.",
       },
     ],
     outcomes: [
