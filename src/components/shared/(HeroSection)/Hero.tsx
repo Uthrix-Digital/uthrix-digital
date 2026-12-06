@@ -12,6 +12,9 @@ const AUDIENCE_PILLS = [
   { label: "Service businesses", href: audienceHref("service-businesses") },
 ] as const;
 
+const linkClass =
+  "underline decoration-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2";
+  
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background";
 
@@ -44,9 +47,27 @@ export function Hero() {
               style={stagger(1)}
               className="hero-rise font-sans mt-4 max-w-250 text-[clamp(1.05rem,4.7vw,1.5rem)] leading-[1.3] tracking-tight text-foreground/95 sm:mt-4 sm:text-[clamp(1.25rem,2.1vw,2rem)] sm:leading-[1.18]"
             >
-              We build your website, run your Meta and Google ads, and follow
-              up every lead. One small team, one plan, and one monthly report
-              that shows what your money brought in.
+              We build websites for{" "}
+              <Link href="/for/hospitality" className={linkClass}>
+                hotels, B&amp;Bs and tour operators
+              </Link>
+              ,{" "}
+              <Link href="/for/product-sellers" className={linkClass}>
+                product sellers
+              </Link>{" "}
+              and{" "}
+              <Link href="/for/service-businesses" className={linkClass}>
+                service businesses
+              </Link>
+              . If you&apos;re{" "}
+              <Link href="/for/stage/starting" className={linkClass}>
+                just starting out
+              </Link>{" "}
+              or{" "}
+              <Link href="/for/stage/stuck" className={linkClass}>
+                online but not getting enquiries
+              </Link>
+              , the plan is different, so we scope it to where you are.
             </p>
 
             <div
