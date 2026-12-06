@@ -69,11 +69,22 @@ export function RotatingHeadline() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Skip ticks while the tab is hidden: animations pause there, so words
     // would otherwise jump on return.
-    const id = setInterval(() => {
-      if (document.hidden) return;
-      setFrame(({ index: i }) => ({ index: (i + 1) % PAIRS.length, prev: i }));
-    }, ROTATE_MS);
-    return () => clearInterval(id);
+    let timeoutId: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+
+    const tick = () => {
+      if (cancelled) return;
+      if (!document.hidden) {
+        setFrame(({ index: i }) => ({ index: (i + 1) % PAIRS.length, prev: i }));
+      }
+      timeoutId = setTimeout(tick, ROTATE_MS);
+    };
+
+    timeoutId = setTimeout(tick, ROTATE_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeoutId);
+    };
   }, []);
 
   const pair = PAIRS[index];
