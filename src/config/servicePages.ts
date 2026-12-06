@@ -213,7 +213,7 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
     metaTitle: "Websites",
     headline: "A home base that turns visits into enquiries.",
     intro:
-      "Every post, ad and search result needs somewhere to send people. We design and build fast, mobile-first websites and landing pages that explain your offer clearly and make it easy to get in touch.",
+      "Every post, ad and Google search sends people to one place: your website. If that page is slow, confusing or hard to use on a phone, the visit is wasted. We design and build fast, mobile-first websites and landing pages for small businesses, so visitors understand your offer in seconds and know exactly how to get in touch, whether that's a call, a WhatsApp message, a booking request or a quote form.",
     problems: [
       "You have no website, or one you are embarrassed to share.",
       "The site is slow, hard to use on a phone or out of date.",
