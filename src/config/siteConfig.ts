@@ -3,7 +3,7 @@ export const siteConfig = {
   /** Production origin. Used to resolve canonical and other metadata URLs. */
   url: "https://uthrix.com",
   tagline: "Digital Excellence Engineered for Growth.",
-  description: "We blend cutting-edge web & software development with data-driven digital marketing to accelerate your business growth and market dominance.",
+  description: "We build your website, run Meta and Google ads, and follow up every lead. One team, one plan, one monthly report on what your spend brought in.",
   whatsappNumber: "+9494728282122",
   whatsappLink: "https://wa.me/94728282122",
   email: "info@uthrix.com",
