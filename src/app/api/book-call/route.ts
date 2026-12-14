@@ -10,6 +10,7 @@ import {
   sendTeamNotification,
 } from "@/lib/notifications/bookingEmails"
 import { siteConfig } from "@/config/siteConfig"
+import { FORM_RATE_LIMITS, rateLimit, tooManyRequests } from "@/lib/rateLimit"
 
 const SLOT_TAKEN = "That time is no longer available. Please pick another slot."
 const TRY_AGAIN = `We couldn't complete your booking just now. Please try again, or email us at ${siteConfig.email}.`
@@ -59,6 +60,10 @@ export async function POST(request: Request) {
     console.warn(`[book-call] honeypot tripped — booking ${id} ignored.`)
     return NextResponse.json({ ok: true, id }, { status: 201 })
   }
+
+  // Counted only for real, valid submissions, i.e. the ones that send email.
+  const limited = await rateLimit(request, FORM_RATE_LIMITS.bookCall)
+  if (!limited.ok) return tooManyRequests(limited)
 
   if (!isBookableSlot(slot, new Date())) {
     return NextResponse.json({ ok: false, error: SLOT_TAKEN }, { status: 409 })

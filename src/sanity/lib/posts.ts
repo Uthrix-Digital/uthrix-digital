@@ -1,5 +1,6 @@
 import type { PortableTextBlock } from "next-sanity";
 import { cacheLife, cacheTag } from "next/cache";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { z } from "zod";
 
 import { POST_TOPICS, type PostTopic } from "@/config/postTopics";
@@ -197,14 +198,34 @@ export type PostAuthor = NonNullable<Post["author"]>;
  * scheduled for a future date appears on its day without a publish event.
  *
  * A post that doesn't match the schema is skipped and logged instead of
- * breaking the whole blog.
+ * breaking the whole blog. If Sanity can't be reached during a build, the
+ * build carries on with no posts (see the catch below).
  */
 export async function fetchPosts(): Promise<Post[]> {
   "use cache";
   cacheTag(POSTS_CACHE_TAG);
-  cacheLife("hours");
 
-  const raw = await client.fetch(POSTS_QUERY, {}, { perspective: "published" });
+  let raw: unknown;
+  try {
+    raw = await client.fetch(POSTS_QUERY, {}, { perspective: "published" });
+  } catch (error) {
+    // At runtime, rethrow: Next.js keeps serving the last good (stale) posts
+    // and retries later, which beats replacing them with an empty blog.
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error;
+
+    // During a build, a Sanity outage must not fail the whole deploy. Ship
+    // the site with no posts and a short cache, so the blog fills in about a
+    // minute after Sanity is back, without another deploy. (An expire of 5
+    // minutes or more keeps this inside the static prerender.)
+    cacheLife({ stale: 60, revalidate: 60, expire: 300 });
+    console.error(
+      "[sanity] Could not load blog posts during the build; deploying without them. " +
+        "They will appear once Sanity is reachable again.",
+      error,
+    );
+    return [];
+  }
+  cacheLife("hours");
 
   return z
     .array(z.unknown())

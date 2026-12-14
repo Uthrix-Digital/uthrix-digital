@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { securityHeaders } from "./src/config/securityHeaders";
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -11,6 +13,10 @@ const nextConfig: NextConfig = {
       // Blog cover and in-article images, uploaded in Sanity Studio.
       { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
     ],
+  },
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   turbopack: {
     rules: {

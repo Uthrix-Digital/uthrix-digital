@@ -35,8 +35,18 @@ interface PostRouteProps {
   params: Promise<{ slug: string }>;
 }
 
+/**
+ * With Cache Components this must return at least one slug, or the build
+ * fails. When there are no posts (none published yet, or Sanity was down
+ * during the build) a placeholder slug keeps the build going; it renders
+ * the 404 page, and real posts are rendered on their first visit.
+ */
+const NO_POSTS_PLACEHOLDER = "_no-posts";
+
 export async function generateStaticParams() {
-  return (await getPosts()).map(({ slug }) => ({ slug }));
+  const posts = await getPosts();
+  if (posts.length === 0) return [{ slug: NO_POSTS_PLACEHOLDER }];
+  return posts.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

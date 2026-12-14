@@ -1,5 +1,5 @@
 /**
- * Creates the `bookings` table. Safe to run more than once.
+ * Creates the `bookings` and `rate_limits` tables. Safe to run more than once.
  *
  *   npm run db:setup
  *
@@ -61,6 +61,16 @@ await sql`alter table bookings add column if not exists stage text not null defa
 await sql`
   create unique index if not exists bookings_slot_confirmed_key
     on bookings (slot) where status = 'confirmed'
+`
+
+// Form rate limiting (src/lib/rateLimit.ts). Keys are hashes, never raw IPs.
+await sql`
+  create table if not exists rate_limits (
+    key          text not null,
+    window_start timestamptz not null,
+    hits         integer not null default 1,
+    primary key (key, window_start)
+  )
 `
 
 const [{ count }] = await sql`select count(*)::int as count from bookings`

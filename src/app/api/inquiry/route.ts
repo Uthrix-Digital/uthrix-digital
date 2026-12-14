@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { siteConfig } from "@/config/siteConfig"
 import { escapeHtml, sendEmail } from "@/lib/email"
 import { inquiryRequestSchema, inquiryRows } from "@/lib/inquiry"
+import { FORM_RATE_LIMITS, rateLimit, tooManyRequests } from "@/lib/rateLimit"
 
 /**
  * POST /api/inquiry
@@ -41,6 +42,10 @@ export async function POST(request: Request) {
   if (website) {
     return NextResponse.json({ ok: true }, { status: 201 })
   }
+
+  // Counted only for real, valid submissions, i.e. the ones that send email.
+  const limited = await rateLimit(request, FORM_RATE_LIMITS.inquiry)
+  if (!limited.ok) return tooManyRequests(limited)
 
   const rows = inquiryRows(inquiry)
 
