@@ -3,26 +3,28 @@ import { NextResponse, type NextRequest } from "next/server";
 import { parseBody } from "next-sanity/webhook";
 import { z } from "zod";
 
+import { CASE_STUDIES_CACHE_TAG } from "@/sanity/lib/caseStudies";
 import { POSTS_CACHE_TAG } from "@/sanity/lib/posts";
 
 /**
  * POST /api/revalidate
  *
- * Called by a Sanity webhook when a post or author is published, changed
- * or deleted. Clears the cached posts so the blog, the sitemap and the
- * llms.txt files show the change on the next visit.
+ * Called by a Sanity webhook when a post, author or case study is
+ * published, changed or deleted. Clears the matching cache so the blog,
+ * the case studies, the navbar, the sitemap and the llms.txt files show
+ * the change on the next visit.
  *
  * Set up in sanity.io/manage → API → Webhooks:
  *   URL:        https://<site>/api/revalidate
  *   Dataset:    production
  *   Trigger on: Create, Update, Delete
- *   Filter:     _type in ["post", "author"]
+ *   Filter:     _type in ["post", "author", "caseStudy"]
  *   Projection: { _type, "slug": slug.current }
  *   Secret:     the same value as SANITY_REVALIDATE_SECRET
  */
 
 const payloadSchema = z.object({
-  _type: z.enum(["post", "author"]),
+  _type: z.enum(["post", "author", "caseStudy"]),
   slug: z.string().nullish(),
 });
 
@@ -53,10 +55,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    revalidateTag(POSTS_CACHE_TAG, { expire: 0 });
+    const tag =
+      parsed.data._type === "caseStudy" ? CASE_STUDIES_CACHE_TAG : POSTS_CACHE_TAG;
+    revalidateTag(tag, { expire: 0 });
     return NextResponse.json({
       ok: true,
-      revalidated: POSTS_CACHE_TAG,
+      revalidated: tag,
       type: parsed.data._type,
       slug: parsed.data.slug ?? null,
     });

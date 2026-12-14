@@ -4,7 +4,8 @@ import { NODES } from "@/app/growth-map/(GrowthPathMap)/data/nodes";
 import { CURATED_BUNDLES } from "@/app/growth-map/(GrowthPathMap)/data/resolver";
 import { AUDIENCE_ORDER, STAGE_ORDER, audienceHref, stageHref } from "@/config/audiences";
 import { BLOG_PATH, postHref } from "@/config/blog";
-import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyHref } from "@/config/caseStudies";
+import { CASE_STUDIES_PATH, caseStudyHref } from "@/config/caseStudies";
+import { getCaseStudies } from "@/sanity/lib/caseStudies";
 import { COMPANY_PATH } from "@/config/company";
 import { siteConfig } from "@/config/siteConfig";
 import { getPosts } from "@/sanity/lib/posts";
@@ -43,6 +44,7 @@ type Entry = Pick<SitemapEntry, "changeFrequency" | "priority" | "lastModified" 
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts(); // newest first
+  const caseStudies = await getCaseStudies();
   const latestPost = posts[0] ? new Date(posts[0].publishedAt) : undefined;
 
   const entries: Entry[] = [
@@ -88,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Case studies
     { path: CASE_STUDIES_PATH, changeFrequency: "weekly", priority: 0.8 },
-    ...CASE_STUDIES.map(({ slug }) => ({
+    ...caseStudies.map(({ slug }) => ({
       path: caseStudyHref(slug),
       changeFrequency: "monthly" as const,
       priority: 0.7,

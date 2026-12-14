@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { navMenus, type NavMenu } from "./NavConfig";
+import { navMenus as baseMenus, withCaseStudyCards, type NavFeatureCard, type NavMenu } from "./NavConfig";
 import { NavFeatureCards } from "./NavFeatureCards";
 import { SocialLinks } from "./SocialLinks";
 
@@ -13,6 +13,8 @@ type DesktopNavigationProps = {
   onOpen: (id: string) => void;
   onHover: (id: string) => void;
   onClose: () => void;
+  /** Featured case study cards for the "Case studies" menu. */
+  caseStudyCards?: NavFeatureCard[];
 };
 
 export function DesktopNavigation({
@@ -21,7 +23,12 @@ export function DesktopNavigation({
   onOpen,
   onHover,
   onClose,
+  caseStudyCards = [],
 }: DesktopNavigationProps) {
+  const navMenus = useMemo(
+    () => withCaseStudyCards(baseMenus, caseStudyCards),
+    [caseStudyCards],
+  );
   // Mouse clicks keep the hovered menu open; keyboard/touch still toggle.
   const pointerTypeRef = useRef("");
   const panelRef = useRef<HTMLDivElement>(null);
