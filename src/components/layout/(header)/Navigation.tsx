@@ -5,12 +5,17 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { navCta } from "./NavConfig";
+import { navCta, type NavFeatureCard } from "./NavConfig";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { MobileMenuButton, MobileNavigation } from "./MobileNavigation";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Navigation() {
+export function Navigation({
+  caseStudyCards = [],
+}: {
+  /** Featured case study cards for the "Case studies" menu, from Sanity. */
+  caseStudyCards?: NavFeatureCard[];
+}) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
 
@@ -164,6 +169,7 @@ export function Navigation() {
             }}
             onHover={openOnHover}
             onClose={closeAll}
+            caseStudyCards={caseStudyCards}
           />
 
           <div

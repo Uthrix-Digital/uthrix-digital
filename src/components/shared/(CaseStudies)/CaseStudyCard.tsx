@@ -4,11 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import {
   caseStudyHref,
   getCaseStudyTaxonomy,
-  type CaseStudy,
+  type CaseStudyCardData,
 } from "@/config/caseStudies";
 
 interface CaseStudyCardProps {
-  study: CaseStudy;
+  study: CaseStudyCardData;
   /** Position in the list, shown as "01", "02", … */
   index?: number;
   /** `wide` puts the image beside the text from the desktop breakpoint. */
@@ -46,6 +46,9 @@ export function CaseStudyCard({
           alt={study.cover.alt}
           fill
           priority={priority}
+          placeholder={study.cover.lqip ? "blur" : "empty"}
+          blurDataURL={study.cover.lqip}
+          style={{ objectPosition: study.cover.position }}
           sizes={
             isWide
               ? "(min-width: 75rem) 55vw, 100vw"

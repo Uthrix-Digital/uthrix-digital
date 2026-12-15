@@ -9,13 +9,13 @@ import {
   CASE_STUDY_GROUPS,
   isCaseStudyCategoryId,
   isCaseStudyGroupId,
-  type CaseStudy,
+  type CaseStudyCardData,
   type CaseStudyCategoryId,
   type CaseStudyGroupId,
 } from "@/config/caseStudies";
 
 interface CaseStudyExplorerProps {
-  studies: CaseStudy[];
+  studies: CaseStudyCardData[];
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;

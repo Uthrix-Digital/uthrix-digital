@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
 import { Navigation } from "@/components/layout/(header)/Navigation";
+import { getCaseStudyNavCards } from "@/sanity/lib/caseStudies";
 import { Footer } from "@/components/layout/(Footer)/Footer";
 import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import Intro from "@/components/shared/(IntoAnimation)/Intro";
@@ -86,7 +87,10 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Cached and cleared by the Sanity webhook, so it stays in the static shell.
+  const caseStudyCards = await getCaseStudyNavCards(3);
+
   return (
     <html
       lang="en"
@@ -128,7 +132,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   z-index (cards, overlays). Only the cookie banner, intro and page
                   transition sit higher; popovers tie and win by DOM order. */}
               <div className="relative z-50">
-                <Navigation />
+                <Navigation caseStudyCards={caseStudyCards} />
               </div>
               <main>{children}</main>
               <ScrollToTopButton />

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { caseStudyHref, type CaseStudy } from "@/config/caseStudies";
+import { caseStudyHref, type CaseStudyCardData } from "@/config/caseStudies";
 
 /** Full-width link to the next case study in the list. */
-export function CaseStudyNext({ study }: { study: CaseStudy }) {
+export function CaseStudyNext({ study }: { study: CaseStudyCardData }) {
   return (
     <section aria-label="Next case study" className="border-t border-border">
       <Link
@@ -30,6 +30,7 @@ export function CaseStudyNext({ study }: { study: CaseStudy }) {
             alt=""
             fill
             sizes="(min-width: 75rem) 40vw, 100vw"
+            style={{ objectPosition: study.cover.position }}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </div>

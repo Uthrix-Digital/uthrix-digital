@@ -24,10 +24,10 @@ import {
 import { BLOG_PATH, postHref, topicLabel } from "@/config/blog";
 import { getPosts } from "@/sanity/lib/posts";
 import {
-  CASE_STUDIES,
   CASE_STUDIES_PATH,
   caseStudyHref,
 } from "@/config/caseStudies";
+import { getCaseStudies } from "@/sanity/lib/caseStudies";
 import {
   COMPANY_FACTS,
   COMPANY_PATH,
@@ -70,6 +70,7 @@ function header() {
 /** /llms.txt */
 export async function buildLlmsTxt() {
   const posts = await getPosts();
+  const caseStudies = await getCaseStudies();
 
   return doc(
     ...header(),
@@ -99,10 +100,10 @@ export async function buildLlmsTxt() {
         link(b.title, b.href, b.nodes.map((n) => n.label).join(" + ")),
       ),
     ],
-    CASE_STUDIES.length > 0 && [
+    caseStudies.length > 0 && [
       "## Case studies",
       "",
-      ...CASE_STUDIES.map((s) =>
+      ...caseStudies.map((s) =>
         link(
           s.title,
           caseStudyHref(s.slug),
@@ -128,7 +129,7 @@ export async function buildLlmsTxt() {
       "## Optional",
       "",
       link("Full text of this site", "/llms-full.txt", "Every service, audience page and blog post in one Markdown file"),
-      ...(CASE_STUDIES.length > 0 ? [link("All case studies", CASE_STUDIES_PATH)] : []),
+      ...(caseStudies.length > 0 ? [link("All case studies", CASE_STUDIES_PATH)] : []),
       link("All blog posts", BLOG_PATH),
       link("Privacy policy", "/privacy"),
       link("Terms of use", "/terms"),
@@ -208,20 +209,33 @@ export async function buildLlmsFullTxt() {
     ];
   });
 
-  const caseStudies = CASE_STUDIES.map((s) => [
+  const toMarkdown = (body: Parameters<typeof portableTextToMarkdown>[0]) =>
+    portableTextToMarkdown(body, (href) => (href.startsWith("/") ? absoluteUrl(href) : href));
+
+  const caseStudies = (await getCaseStudies()).map((s) => [
     `## ${s.title}`,
     "",
     `URL: ${absoluteUrl(caseStudyHref(s.slug))}`,
-    `Client: ${s.client} (${s.industry})`,
+    `Client: ${s.client} (${s.industry}${s.location ? `, ${s.location}` : ""})`,
     "",
     s.summary,
     "",
-    `Challenge: ${s.challenge}`,
+    "### Challenge",
     "",
-    `Solution: ${s.solution}`,
+    ...toMarkdown(s.challenge),
     "",
-    "Results:",
-    ...s.results.map((r) => `- ${r.metric}: ${r.value}`),
+    ...(s.goals.length > 0 ? ["### Goals", "", ...s.goals.map((g) => `- ${g}`), ""] : []),
+    "### Solution",
+    "",
+    ...toMarkdown(s.solution),
+    "",
+    ...(s.features.length > 0
+      ? ["### Key features", "", ...s.features.map((f) => `- **${f.title}**${f.description ? `: ${f.description}` : ""}`), ""]
+      : []),
+    ...(s.technologies.length > 0 ? [`Technologies: ${s.technologies.join(", ")}`, ""] : []),
+    "### Results",
+    "",
+    ...s.results.map((r) => `- ${r.metric}: ${r.value}${r.context ? ` (${r.context})` : ""}`),
     "",
   ]);
 

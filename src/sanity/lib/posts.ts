@@ -21,7 +21,7 @@ import { POSTS_QUERY } from "@/sanity/lib/queries";
 export const POSTS_CACHE_TAG = "posts";
 
 /** GROQ returns null for empty fields; the site expects them left out. */
-const optional = <T extends z.ZodTypeAny>(schema: T) =>
+export const optional = <T extends z.ZodTypeAny>(schema: T) =>
   schema.nullish().transform((value) => value ?? undefined);
 
 const topicSchema = z.custom<PostTopic>(
@@ -33,7 +33,7 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Expected YYYY-MM-DD");
 
 // ── Images ──────────────────────────────────────────────────────────────
 
-const rawImageSchema = z.object({
+export const rawImageSchema = z.object({
   alt: optional(z.string()),
   caption: optional(z.string()),
   crop: z.unknown().optional(),
@@ -47,10 +47,10 @@ const rawImageSchema = z.object({
     }),
   ),
 });
-type RawImage = z.infer<typeof rawImageSchema>;
+export type RawImage = z.infer<typeof rawImageSchema>;
 
 /** Builds a Sanity CDN URL, cropped around the editor's hotspot. */
-function imageUrl(image: RawImage, width: number, height?: number) {
+export function imageUrl(image: RawImage, width: number, height?: number) {
   const source = {
     asset: { _ref: image.asset!._id },
     crop: image.crop,
@@ -110,7 +110,7 @@ export type PostBodyItem = PortableTextBlock | PostBodyImage | PostCallout;
 
 const BODY_IMAGE_WIDTH = 1600;
 
-const bodyItemSchema = z
+export const bodyItemSchema = z
   .object({ _type: z.string(), _key: z.string() })
   .passthrough()
   .transform((item): PostBodyItem | null => {

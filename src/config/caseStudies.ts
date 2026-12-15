@@ -1,18 +1,12 @@
 /**
- * Case studies: the single source of truth for the listing page, each detail
- * page, the home teaser and the "Case studies" mega menu.
+ * Case studies: the categories and groups that organise them, the types the
+ * pages render and the URL helpers. Client-safe.
  *
  * ── Adding a case study ────────────────────────────────────────────────────
- * 1. Append one object to `CASE_STUDIES` below. Only the fields marked
- *    optional in `CaseStudy` can be left out; the page hides those sections.
- * 2. Pick a unique `slug`: it becomes the URL (`/case-studies/<slug>`).
- * 3. Set `featured: true` to show it in the navbar and on the home page.
- * 4. Images hosted on a new domain must be allowed in `next.config.ts`
- *    (`images.remotePatterns`). Local files go in `public/assets/Images/`.
- *
- * Nothing else needs touching: routes, filters, counts, metadata and
- * "next case study" links are all derived from this list. The order here is
- * the order on the site.
+ * Case studies are written in Sanity Studio (Case studies → New) and read by
+ * src/sanity/lib/caseStudies.ts. Publishing one updates the listing page,
+ * its detail page, the home teaser, the navbar menu, the sitemap and
+ * llms.txt through the revalidate webhook. No code change or deploy needed.
  *
  * ── Categories and groups ──────────────────────────────────────────────────
  * Work is organised in two levels: a category (Marketing, Development) and
@@ -21,9 +15,12 @@
  *
  * To add a group: add its id to `CaseStudyGroupId`, describe it in
  * `CASE_STUDY_GROUPS` and list it under its category in
- * `CASE_STUDY_CATEGORIES`. To add a category, do the same one level up and
- * place it in `CASE_STUDY_CATEGORY_ORDER`.
+ * `CASE_STUDY_CATEGORIES`, then redeploy the Studio so the "Service"
+ * dropdown shows it. To add a category, do the same one level up and place
+ * it in `CASE_STUDY_CATEGORY_ORDER`.
  */
+
+import type { PostBodyItem } from "@/sanity/lib/posts";
 
 export type CaseStudyCategoryId = "marketing" | "development";
 
@@ -57,6 +54,13 @@ export interface CaseStudyGroup {
 export interface CaseStudyImage {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
+  /** Tiny blurred preview, shown while the image loads. */
+  lqip?: string;
+  caption?: string;
+  /** CSS object-position from the editor's hotspot, e.g. "40% 30%". */
+  position?: string;
 }
 
 export interface CaseStudyResult {
@@ -64,15 +68,33 @@ export interface CaseStudyResult {
   value: string;
   /** What the number measures, e.g. "Qualified leads". */
   metric: string;
+  /** When or over what period, e.g. "in the first 3 months". */
+  context?: string;
 }
 
 export interface CaseStudyTestimonial {
   quote: string;
   name: string;
-  role: string;
+  role?: string;
+  photo?: string;
 }
 
-export interface CaseStudy {
+export interface CaseStudyStep {
+  title: string;
+  description?: string;
+}
+
+export interface CaseStudyFeature {
+  title: string;
+  description?: string;
+  image?: CaseStudyImage;
+}
+
+/** Rich text from Sanity: paragraphs, headings, lists, links and images. */
+export type CaseStudyRichText = PostBodyItem[];
+
+/** What a card, menu entry or "next case study" link needs. */
+export interface CaseStudyCardData {
   /** URL segment. Lowercase, hyphenated, unique. */
   slug: string;
   title: string;
@@ -83,20 +105,39 @@ export interface CaseStudy {
   /** One or two sentences for cards, menus and search engines. */
   summary: string;
   cover: CaseStudyImage;
-  challenge: string;
-  solution: string;
+  /** One to four headline numbers. The first one leads on cards. */
+  results: CaseStudyResult[];
+  /** Show in the navbar and on the home page. */
+  featured: boolean;
+}
+
+export interface CaseStudy extends CaseStudyCardData {
+  clientLogo?: CaseStudyImage;
+  location?: string;
+  year?: number;
+  duration?: string;
+  services: string[];
+  team: string[];
+  /** Public link to the finished work. */
+  liveUrl?: string;
+  challenge: CaseStudyRichText;
+  goals: string[];
+  process: CaseStudyStep[];
+  solution: CaseStudyRichText;
+  features: CaseStudyFeature[];
   /** What we actually built or ran, one short item each. */
   deliverables: string[];
   technologies: string[];
-  /** Two to four headline numbers. The first one leads on cards. */
-  results: CaseStudyResult[];
-  /** Show in the navbar and on the home page. */
-  featured?: boolean;
-  /** Extra screenshots shown under the story. */
-  gallery?: CaseStudyImage[];
+  resultsSummary: CaseStudyRichText;
   testimonial?: CaseStudyTestimonial;
-  /** Public link to the finished work. */
-  liveUrl?: string;
+  /** Extra screenshots shown under the story. */
+  gallery: CaseStudyImage[];
+  seo: {
+    title: string;
+    description: string;
+    /** 1200×630 share image. */
+    image: string;
+  };
 }
 
 export const CASE_STUDY_CATEGORIES: Record<CaseStudyCategoryId, CaseStudyCategory> = {
@@ -158,38 +199,6 @@ export const CASE_STUDY_GROUPS: Record<CaseStudyGroupId, CaseStudyGroup> = {
   },
 };
 
-/**
- * Published case studies, in the order they appear on the site.
- *
- * Empty for now: the pages, menu and home teaser show their "coming soon"
- * states until the first entry is added. Copy the template below, fill it in
- * and the case study is live everywhere.
- *
- *   {
- *     slug: "client-project-name",
- *     title: "Project title",
- *     client: "Client name",
- *     group: "web", // see CaseStudyGroupId
- *     industry: "Industry",
- *     summary: "One or two sentences for cards, menus and search engines.",
- *     cover: {
- *       src: "/assets/Images/case-studies/client-project-name/cover.jpg",
- *       alt: "What the image shows",
- *     },
- *     challenge: "Where the client started and what was in the way.",
- *     solution: "What we did about it.",
- *     deliverables: ["First thing we built", "Second thing we built"],
- *     technologies: ["Next.js", "Tailwind CSS"],
- *     results: [
- *       { metric: "What was measured", value: "+00%" },
- *       { metric: "What was measured", value: "00" },
- *     ],
- *     featured: true, // optional: navbar and home page
- *     // Optional: gallery, testimonial, liveUrl
- *   },
- */
-export const CASE_STUDIES: CaseStudy[] = [];
-
 /* ── Helpers ──────────────────────────────────────────────────────────────── */
 
 export const CASE_STUDIES_PATH = "/case-studies";
@@ -218,19 +227,25 @@ export function getCaseStudyTaxonomy(study: Pick<CaseStudy, "group">) {
   return { group, category: CASE_STUDY_CATEGORIES[group.category] };
 }
 
-export const getCaseStudy = (slug: string) =>
-  CASE_STUDIES.find((study) => study.slug === slug);
-
-/** Featured studies first-come; topped up with the rest if there are too few. */
-export function getFeaturedCaseStudies(limit = 3): CaseStudy[] {
-  const featured = CASE_STUDIES.filter((study) => study.featured);
-  const rest = CASE_STUDIES.filter((study) => !study.featured);
-  return [...featured, ...rest].slice(0, limit);
-}
-
-/** The study after this one in list order, wrapping at the end. */
-export function getNextCaseStudy(slug: string): CaseStudy | undefined {
-  const index = CASE_STUDIES.findIndex((study) => study.slug === slug);
-  if (index === -1 || CASE_STUDIES.length < 2) return undefined;
-  return CASE_STUDIES[(index + 1) % CASE_STUDIES.length];
-}
+/** Only the card fields, to keep client payloads small. */
+export const toCaseStudyCard = ({
+  slug,
+  title,
+  client,
+  group,
+  industry,
+  summary,
+  cover,
+  results,
+  featured,
+}: CaseStudyCardData): CaseStudyCardData => ({
+  slug,
+  title,
+  client,
+  group,
+  industry,
+  summary,
+  cover,
+  results,
+  featured,
+});

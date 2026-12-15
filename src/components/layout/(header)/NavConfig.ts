@@ -16,8 +16,6 @@ import {
   CASE_STUDY_CATEGORY_ORDER,
   CASE_STUDY_GROUPS,
   caseStudyCategoryHref,
-  caseStudyHref,
-  getFeaturedCaseStudies,
 } from "@/config/caseStudies";
 
 /** Curated combinations promoted in the "How we grow you" menu. */
@@ -164,12 +162,8 @@ export const navMenus: NavMenu[] = [
     featured: {
       label: "Featured case studies",
       viewAll: { label: "View all case studies", href: CASE_STUDIES_PATH },
-      cards: getFeaturedCaseStudies(3).map((study) => ({
-        title: study.title,
-        caption: study.client,
-        href: caseStudyHref(study.slug),
-        image: study.cover,
-      })),
+      // Filled from Sanity by the root layout (see withCaseStudyCards).
+      cards: [],
     },
   },
   {
@@ -238,15 +232,12 @@ export const navCta = {
   href: "/book-a-call",
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
+/** The menus with the featured case study cards (loaded from Sanity) filled in. */
+export function withCaseStudyCards(menus: NavMenu[], cards: NavFeatureCard[]): NavMenu[] {
+  if (cards.length === 0) return menus;
+  return menus.map((menu) =>
+    menu.id === "work" && menu.featured
+      ? { ...menu, featured: { ...menu.featured, cards } }
+      : menu,
+  );
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Reveal } from "@/components/shared/(ServicePage)/Reveal";
-import { CASE_STUDIES, CASE_STUDY_GROUPS } from "@/config/caseStudies";
+import { CASE_STUDY_GROUPS, toCaseStudyCard } from "@/config/caseStudies";
+import { getCaseStudies } from "@/sanity/lib/caseStudies";
 import { CaseStudyExplorer } from "./_components/CaseStudyExplorer";
 
 export const metadata: Metadata = {
@@ -10,11 +11,12 @@ export const metadata: Metadata = {
     "Marketing and development projects from Uthrix Digital: the problem, what we built and the results it produced.",
 };
 
-export default function CaseStudiesPage() {
-  const industries = new Set(CASE_STUDIES.map((study) => study.industry)).size;
+export default async function CaseStudiesPage() {
+  const studies = await getCaseStudies();
+  const industries = new Set(studies.map((study) => study.industry)).size;
 
   const stats = [
-    { value: CASE_STUDIES.length, label: "Case studies" },
+    { value: studies.length, label: "Case studies" },
     { value: Object.keys(CASE_STUDY_GROUPS).length, label: "Services" },
     { value: industries, label: "Industries" },
   ];
@@ -43,7 +45,7 @@ export default function CaseStudiesPage() {
                 number that moved. Here is what we built and what changed.
               </p>
             </Reveal>
-            {CASE_STUDIES.length > 0 && (
+            {studies.length > 0 && (
               <Reveal immediate delay={0.2}>
                 <dl className="grid grid-cols-3 border-t border-border">
                   {stats.map((stat) => (
@@ -78,7 +80,7 @@ export default function CaseStudiesPage() {
               />
             }
           >
-            <CaseStudyExplorer studies={CASE_STUDIES} />
+            <CaseStudyExplorer studies={studies.map(toCaseStudyCard)} />
           </Suspense>
         </div>
       </section>

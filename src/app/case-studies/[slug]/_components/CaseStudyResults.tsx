@@ -30,6 +30,11 @@ export function CaseStudyResults({ results }: { results: CaseStudyResult[] }) {
               </dt>
               <dd className="font-archivo-black text-[clamp(2.5rem,4vw,3.75rem)] uppercase leading-[0.95] tracking-[-0.06em]">
                 {result.value}
+                {result.context && (
+                  <span className="mt-2 block font-mono text-[0.68rem] font-medium normal-case tracking-[0.08em] text-background/60">
+                    {result.context}
+                  </span>
+                )}
               </dd>
             </Reveal>
           ))}
